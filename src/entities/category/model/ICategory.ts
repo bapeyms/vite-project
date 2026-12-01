@@ -1,6 +1,7 @@
 import type CategoryItem from "./ICategoryItem";
 
 export default interface ICategory {
+    id: string;
     title: string;
     items: CategoryItem[];
 };
