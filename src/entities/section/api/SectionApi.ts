@@ -69,5 +69,92 @@ const sections: ISection[] = [
     title: "Fendi",
     description: "15% off select Fendi items",
     products: []
+  },
+
+  {
+    id: "moon-boot",
+    slug: "moon-boot",
+    title: "Moon Boot",
+    description: "Iconic winter boots and apres-ski style",
+    products: []
+  },
+  {
+    id: "perfect-moment",
+    slug: "perfect-moment",
+    title: "Perfect Moment",
+    description: "Luxury ski and winter sportswear",
+    products: []
+  },
+  {
+    id: "altuzarra",
+    slug: "altuzarra",
+    title: "Altuzarra",
+    description: "Modern designer ready-to-wear",
+    products: []
+  },
+  {
+    id: "dr-barbara-sturm",
+    slug: "dr-barbara-sturm",
+    title: "Dr. Barbara Sturm",
+    description: "Luxury skin care and anti-aging products",
+    products: []
+  },
+
+  {
+    id: "skin-care",
+    slug: "skin-care",
+    title: "Skin Care",
+    description: "Cleansers, serums, moisturizers and masks",
+    products: []
+  },
+  {
+    id: "hair-care",
+    slug: "hair-care",
+    title: "Hair Care",
+    description: "Shampoos, conditioners and styling products",
+    products: []
+  },
+  {
+    id: "makeup",
+    slug: "makeup",
+    title: "Makeup",
+    description: "Face, eyes and lips essentials",
+    products: []
+  },
+  {
+    id: "fragrance",
+    slug: "fragrance",
+    title: "Fragrance",
+    description: "Perfumes and colognes for every occasion",
+    products: []
+  },
+
+  {
+    id: "women-boots",
+    slug: "women-boots",
+    title: "Women Boots",
+    description: "Up to 50% off women's boots",
+    products: []
+  },
+  {
+    id: "men-boots",
+    slug: "men-boots",
+    title: "Men Boots",
+    description: "Up to 50% off men's boots",
+    products: []
+  },
+  {
+    id: "girls-boots",
+    slug: "girls-boots",
+    title: "Girls Boots",
+    description: "Up to 50% off girls' boots",
+    products: []
+  },
+  {
+    id: "boys-boots",
+    slug: "boys-boots",
+    title: "Boys Boots",
+    description: "Up to 50% off boys' boots",
+    products: []
   }
 ];

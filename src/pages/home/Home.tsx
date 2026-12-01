@@ -12,21 +12,23 @@ export default function Home() {
     }, []);
 
     return <>
-      <h1>Home page</h1>
-      <div className="category-container">
+    <h1 className="page-title">Home page</h1>
+    <div className="category-container">
         {categories.map((ctg) => (
-          <div key={ctg.title} className="category-block">
-            <h2>{ctg.title}</h2>
-            {ctg.items.map((item) => (
-              <div key={item.subTitle} className="category-item">
-                <Link to={`/section/${item.href}`}>
-                  <img src={item.imageUrl} alt={item.subTitle} />
-                  <span>{item.subTitle}</span>
-                </Link>
-              </div>
-            ))}
-          </div>
+            <div key={ctg.title} className="category-block">
+                <h2>{ctg.title}</h2>
+                <div className="category-grid">
+                    {ctg.items.map((item) => (
+                        <div key={item.subTitle} className="category-item">
+                            <Link to={`/section/${item.href}`}>
+                                <img src={item.imageUrl} alt={item.subTitle} />
+                                <span>{item.subTitle}</span>
+                            </Link>
+                        </div>
+                    ))}
+                </div>
+            </div>
         ))}
-      </div>
+    </div>
     </>
 }
