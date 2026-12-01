@@ -3,17 +3,15 @@ import "./ui/Layout.css";
 
 export default function Layout() {
     return <>
-    <header>
-        <div className="logo">
-            Commerce-241
-        </div>
+    <header className="header">
+        <div className="logo">Commerce-241</div>
         <div className="search">
             <input type="text" placeholder="Search..." />
         </div>
-        <nav className="nav">
-            <Link className="nav-link" to="/">Home</Link> |{" "}
-            <Link className="nav-link" to="/about">About</Link> |{" "}
-            <Link className="nav-link" to="/contact">Contact</Link>
+        <nav className="header-nav">
+            <Link className="header-nav-link" to="/">Home</Link>
+            <Link className="header-nav-link" to="/about">About</Link>
+            <Link className="header-nav-link" to="/contact">Contact</Link>
         </nav>
     </header>
 
@@ -21,18 +19,17 @@ export default function Layout() {
         <Outlet/>
     </main>
 
-    <footer>
-        <div>
-            <nav className="nav">
-                <Link className="nav-link" to="/">Home</Link> |{" "}
-                <Link className="nav-link" to="/about">About</Link> |{" "}
-                <Link className="nav-link" to="/contact">Contact</Link>
+    <footer className="footer">
+        <div className="footer-top">
+            <nav className="footer-nav">
+                <Link className="footer-nav-link" to="/">Home</Link>
+                <Link className="footer-nav-link" to="/about">About</Link>
+                <Link className="footer-nav-link" to="/contact">Contact</Link>
             </nav>
         </div>
-        <div>
-            Розробка комерційних додатків,
-            &copy; ITSTEP, KN-P-241, 2026
-        </div>
+        <div className="footer-bottom">
+            Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+            </div>
     </footer>
-    </>;
+</>;
 }
