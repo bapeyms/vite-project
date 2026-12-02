@@ -18,7 +18,35 @@ const sections: ISection[] = [
     slug: "desktops",
     title: "Desktops",
     description: "Desktop computers and all-in-one PCs",
-    products: []
+    products: [
+      {
+        id: "desktops-1",
+        title: "Dell Pro 2027 Desktop Tower 16GB DDR5 RAM 512GB SSD, Windows 11 Pro",
+        description: "14th Gen Intel Core, Copilot AI, Wifi 6, Bluetooth, DisplyPort, Type-C, HDMI, for Business, Home & Productivity Computing",
+        rating: 4.4,
+        ratingCnt: 256,
+        salesCnt: "400K+ bought in past month",
+        banner: " Overall Pick",
+        imageUrl: "/desktops-1.webp",
+        versions: [],
+      },
+      {
+        id: "desktops-2",
+        title: "Dell Pro Tower Plus Business Desktop, Intel Core Ultra 7 265 (20-Core, up to 5.3GHz), 32GB DDR5 RAM, 1TB PCIe SSD, 3X DisplayPort Triple Monitor, Built-in DVD Drive, AI Copilot, Windows 11 Pro",
+        rating: 4.4,
+        ratingCnt: 13,
+        salesCnt: "100K+ bought in past month",
+        imageUrl: "/desktops-3.webp",
+        versions: [],
+      },
+      {
+        id: "desktops-3",
+        title: "Lenovo IdeaCentre 24 8GB DDR5 512GB Home Office All-in-One Desktop Computer",
+        description: "FHD IPS Display Intel 4-Core Processor N100 Office 365 WiFi 6 Bluetooth Keyboard & Mouse Windows 11 Home Video Editing",
+        imageUrl: "/desktops-4.webp",
+        versions: [],
+      },
+    ]
   },
   {
     id: "laptops",
@@ -32,7 +60,49 @@ const sections: ISection[] = [
     slug: "hard-drives",
     title: "Hard Drives",
     description: "Internal and external storage",
-    products: []
+    products: [
+      {
+        id: "hard-drive-1",
+        title: "Seagate 2TB Portable Hard Drive | USB 3.0 (STGX2000400)",
+        description: "Everyday HDD storage. Plug-and-play backup. Windows & macOS. Adobe CC trial included. 1-Year Warranty",
+        rating: 4.5,
+        ratingCnt: 274900,
+        salesCnt: "10K+ bought in past month",
+        banner: " Overall Pick",
+        imageUrl: "/hard-drive-1.webp",
+        versions: [],
+      },
+      {
+        id: "hard-drive-2",
+        title: "SANDISK 1TB Extreme Portable SSD, Up to 2000MB/s Transfer Speeds-New Model",
+        description: "External Solid State Drive, IP65 Water & Dust Resistant, Up to 3M Drop Protection, 256-bit AES Encryption, USB-C 3.2 Gen 2",
+        rating: 4.7,
+        ratingCnt: 240,
+        salesCnt: "5K+ bought in past month",
+        imageUrl: "/hard-drive-2.webp",
+        versions: [],
+      },
+      {
+        id: "hard-drive-3",
+        title: "SANDISK 2TB Portable SSD, Up to 1000MB/s Read Speeds, Black (New Model)",
+        description: "External Solid State Drive, Compatible with Laptops & Tablets, Up to 2M Drop Protection, Up to 5x faster than HDD Pocket Size",
+        rating: 4.7,
+        ratingCnt: 29,
+        salesCnt: "6K+ bought in past month",
+        banner: " Best Seller",
+        imageUrl: "/hard-drive-3.webp",
+        versions: [],
+      },
+      {
+        id: "hard-drive-4",
+        title: "WD 20TB Elements Desktop External Hard Drive, USB 3.0 drive for plug-and-play storage - WDBWLG0200HBK-NESN",
+        rating: 4.1,
+        ratingCnt: 1100,
+        salesCnt: "9K+ bought in past month",
+        imageUrl: "/hard-drive-4.webp",
+        versions: [],
+      }
+    ]
   },
   {
     id: "pc-accessories",
@@ -119,7 +189,68 @@ const sections: ISection[] = [
     slug: "makeup",
     title: "Makeup",
     description: "Face, eyes and lips essentials",
-    products: []
+    products: [
+      {
+        id: "makeup-1",
+        title: "Maybelline Instant Age Rewind Eraser Dark Circles Multi-Use Concealer",
+        description: "Use to Conceal, Contour, and Correct, Crease-Resistant Makeup Formula for Under Eyes and Dark Spots, Up to 12HRs of Wear",
+        rating: 4.4,
+        ratingCnt: 246600,
+        salesCnt: "20K+ bought in past month",
+        banner: " Best Seller",
+        imageUrl: "/makeup-1.webp",
+        versions: [
+          {
+            id: "makeup-1-version-1",
+            color: "Fair",
+            titleAddon: ", 100",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#c4b0a0"
+          },
+          {
+            id: "makeup-1-version-2",
+            color: "Ivory",
+            titleAddon: ", 110",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#b5a595"
+          },
+          {
+            id: "makeup-1-version-3",
+            color: "Light",
+            titleAddon: ", 115",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#e8bfa0"
+          },
+          {
+            id: "makeup-1-version-4",
+            color: "Medium",
+            titleAddon: ", 130",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#d4a584"
+          },
+          {
+            id: "makeup-1-version-5",
+            color: "Brightener",
+            titleAddon: ", 160",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#e5a890"
+          },
+          {
+            id: "makeup-1-version-6",
+            color: "Honey",
+            titleAddon: ", 140",
+            price: 9.99,
+            stock: 10,
+            colorHex: "#e0b070"
+          },
+        ],
+      }
+    ]
   },
   {
     id: "fragrance",
