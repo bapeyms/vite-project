@@ -1,9 +1,18 @@
 import type ICategory from "../model/ICategory";
 
 export default class CategoryApi {
+    static #cache: ICategory[] | null = null;
+
     static getAll(): Promise<ICategory[]> {
-        return new Promise<ICategory[]>((resolve, reject) => {
-            setTimeout(() => {resolve(categories)}, 600);
+        return new Promise<ICategory[]>((resolve) => {
+            if (CategoryApi.#cache !== null) {
+                resolve(CategoryApi.#cache);
+                return;
+            }
+            setTimeout(() => {
+                CategoryApi.#cache = Array.isArray(categories) ? categories : [];
+                resolve(CategoryApi.#cache);
+            }, 600)
         });
     }
 }
@@ -156,6 +165,36 @@ const categories: ICategory[] = [
                 imageUrl: "/mocks/5-4.jpg",
                 subTitle: "Boys Boots",
                 href: "boys-boots"
+            }
+        ]
+    },
+    {
+        id: "6",
+        title: "Up to 50% off boots",
+        items: [
+            {
+                id: "jewelry",
+                imageUrl: "/mocks/6-1.jpg",
+                subTitle: "Jewelry",
+                href: "jewelry"
+            },
+            {
+                id: "handbags",
+                imageUrl: "/mocks/6-2.jpg",
+                subTitle: "Handbags",
+                href: "handbags"
+            },
+            {
+                id: "footwear",
+                imageUrl: "/mocks/6-3.jpg",
+                subTitle: "Footwear",
+                href: "footwear"
+            },
+            {
+                id: "beauty",
+                imageUrl: "/mocks/6-4.jpg",
+                subTitle: "Beauty",
+                href: "beauty"
             }
         ]
     }

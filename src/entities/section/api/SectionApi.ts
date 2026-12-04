@@ -287,5 +287,74 @@ const sections: ISection[] = [
     title: "Boys Boots",
     description: "Up to 50% off boys' boots",
     products: []
+  },
+  {
+    id: "jewelry",
+    slug: "jewelry",
+    title: "Jewelry",
+    description: "Necklaces, bracelets, rings and earrings",
+    products: [
+      {
+        id: "jewelry-1",
+        title: "9.25 Ct Natural Diamond Necklace, 9K/10K/14K/18K",
+        description: "HRD Certified, SI1 Clarity, G-H Color, 9.25 Ct Marquise Natural Diamond Necklace for Women, Solid 9K/10K/14K/18K Gold",
+        imageUrl: "/jewelry-1.webp",
+        versions: [
+          {
+            id: "jewelry-1-version-1",
+            color: "18K White Gold",
+            titleAddon: " White Gold",
+            price: 41340.00,
+            stock: 10,
+            colorHex: "#c4b0a0"
+          },
+          {
+            id: "jewelry-1-version-2",
+            color: "9K Rose Gold",
+            titleAddon: " Rose Gold",
+            price: 23687.00,
+            stock: 10,
+            colorHex: "#b5a595"
+          },
+          {
+            id: "jewelry-1-version-3",
+            color: "9K White Gold",
+            titleAddon: " White Gold",
+            price: 23687.00,
+            stock: 10,
+            colorHex: "#e8bfa0"
+          },
+          {
+            id: "jewelry-1-version-4",
+            color: "18K Yellow Gold",
+            titleAddon: " Yellow Gold",
+            price: 41340.00,
+            stock: 10,
+            colorHex: "#d4a584"
+          }
+        ],
+      }
+    ]
+  },
+  {
+    id: "handbags",
+    slug: "handbags",
+    title: "Handbags",
+    description: "Designer handbags and purses",
+    products: []
+  },
+  {
+    id: "footwear",
+    slug: "footwear",
+    title: "Footwear",
+    description: "Shoes and boots for every occasion",
+    products: []
+  },
+  {
+    id: "beauty",
+    slug: "beauty",
+    title: "Beauty",
+    description: "Makeup, skincare, and haircare products",
+    products: []
   }
 ];
