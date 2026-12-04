@@ -15,6 +15,9 @@ export function ProductCard({ product }: { product: IProduct }) {
     const visible = versions.slice(0, MAX_COLORS);
     const hiddenCnt = versions.length - visible.length;
 
+    const variants = product.versions ?? [];
+    const hasColors = variants.some(v => v.colorHex || v.color);
+
     return (
         <div className="product-card">
             <div className="product-banner-slot">
@@ -23,10 +26,11 @@ export function ProductCard({ product }: { product: IProduct }) {
             <div className="product-image">
                 <img src={`/mocks${product.imageUrl}`} alt={product.title} />
             </div>
-
-            <div className="product-colors" onMouseLeave={() => setHoveredId(null)}>
-                {visible.map(v => (
-                    <button
+            
+            {hasColors ? (
+                <div className="product-colors" onMouseLeave={() => setHoveredId(null)}>
+                    {visible.map(v => (
+                        <button
                         key={v.id}
                         type="button"
                         className={"colors" + (v.id === selectedId ? " selected" : "")}
@@ -38,10 +42,16 @@ export function ProductCard({ product }: { product: IProduct }) {
                         onFocus={() => setHoveredId(v.id)}
                         onBlur={() => setHoveredId(null)}
                         onClick={() => setSelectedId(v.id)}
-                    />
-                ))}
-                {hiddenCnt > 0 && <span className="colors-more">+{hiddenCnt}</span>}
-            </div>
+                        />
+                        ))}
+                    {hiddenCnt > 0 && <span className="colors-more">+{hiddenCnt}</span>}
+                </div>) : variants.length > 1 ? (
+                    <div className="product-colors">
+                        <span className="product-options">{variants.length} options</span>
+                    </div>) : (
+                        <div className="product-colors" />
+                    )
+                }
 
             <div className="product-info">
                 <h2>{product.title}{shown?.titleAddon}</h2>

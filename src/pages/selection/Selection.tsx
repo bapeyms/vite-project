@@ -12,6 +12,8 @@ import { ProductCard } from "./ui/ProductCard";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 
 export default function Selection() {
+    // константа протягом одного рендеру, тобто від початку до кінця коду
+    // після перезапуску компонента вона буде створена заново
     const {slug} = useParams();
     const [section, setSection] = useState<ISection>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -19,6 +21,9 @@ export default function Selection() {
 
     useEffect(() => {
         CategoryApi.getAll().then(setCategories);
+    }, []);
+
+    useEffect(() => {
         if (slug) {
             setIsLoading(true);
             SectionApi
@@ -33,8 +38,14 @@ export default function Selection() {
             setSection(undefined);
             setIsLoading(false);
         }
-        
-    }, []);
+    }, [slug]);
+
+    // ефекти без параметрів виконуються один раз після першого рендеру,
+    // а ефекти з параметрами виконуються щоразу, коли змінюється значення цих параметрів. 
+    // У нашому випадку ми хочемо отримати дані про категорії лише один раз при завантаженні компонента, 
+    // тому ми передаємо порожній масив залежностей. 
+    // А для отримання даних про секцію ми передаємо slug як залежність, щоб ефект виконувався щоразу, коли змінюється slug.
+
     return <>
     {isLoading ? <p>Loading...</p>
     : !section ? <p>Section not found</p>
