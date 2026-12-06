@@ -63,7 +63,7 @@ export default function Selection() {
         updateArrows();
         window.addEventListener("resize", updateArrows);
         return () => window.removeEventListener("resize", updateArrows);
-    }, [categories, section, updateArrows]);
+    }, [categories, isLoading, section, updateArrows]);
 
     // ефекти без параметрів виконуються один раз після першого рендеру,
     // а ефекти з параметрами виконуються щоразу, коли змінюється значення цих параметрів. 
