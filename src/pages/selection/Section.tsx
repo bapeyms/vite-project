@@ -1,5 +1,5 @@
 import {Link, useParams} from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 
 import type ISection from "../../entities/section/model/ISection";
 import SectionApi from "../../entities/section/api/SectionApi";
@@ -18,6 +18,25 @@ export default function Selection() {
     const [section, setSection] = useState<ISection>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [categories, setCategories] = useState<ICategory[]>([]);
+
+    const gridRef = useRef<HTMLDivElement>(null);
+    const [canLeft, setCanLeft] = useState(false);
+    const [canRight, setCanRight] = useState(false);
+
+    const updateArrows = useCallback(() => {
+        const el = gridRef.current;
+        if (!el)
+            return;
+        setCanLeft(el.scrollLeft > 0);
+        setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    }, []);
+
+    const scrollByPage = (dir: 1 | -1) => {
+        const el = gridRef.current;
+        if (!el)
+            return;
+        el.scrollBy({left: dir * el.clientWidth * 0.8, behavior: "smooth"});
+    };
 
     useEffect(() => {
         CategoryApi.getAll().then(setCategories);
@@ -40,6 +59,12 @@ export default function Selection() {
         }
     }, [slug]);
 
+    useEffect(() => {
+        updateArrows();
+        window.addEventListener("resize", updateArrows);
+        return () => window.removeEventListener("resize", updateArrows);
+    }, [categories, section, updateArrows]);
+
     // ефекти без параметрів виконуються один раз після першого рендеру,
     // а ефекти з параметрами виконуються щоразу, коли змінюється значення цих параметрів. 
     // У нашому випадку ми хочемо отримати дані про категорії лише один раз при завантаженні компонента, 
@@ -58,7 +83,18 @@ export default function Selection() {
         <section className="selection-content">
             <div className="other-sections">
                 <h2 className="other-sections__title">Other sections</h2>
-                <div className="other-sections__grid">
+                
+                <div className="other-sections__wrap">
+                    {canLeft && (
+                        <button
+                        type="button"
+                        className="other-sections__arrow other-sections__arrow-left"
+                        onClick={() => scrollByPage(-1)}
+                        aria-label="Scroll left">‹</button>
+                    )}
+
+                    <div className="other-sections__grid"
+                    ref={gridRef} onScroll={updateArrows}>
                     {categories
                     .reduce((acc: ICategoryItem[], ctg) => [...acc, ...ctg.items], [])
                     .filter(item => item.href !== slug)
@@ -69,6 +105,16 @@ export default function Selection() {
                         <span className="other-sections__name">{item.subTitle}</span>
                         </Link>
                     ))}
+                </div>
+
+                {canRight && (
+                    <button
+                    type="button"
+                    className="other-sections__arrow other-sections__arrow--right"
+                    onClick={() => scrollByPage(1)}
+                    aria-label="Scroll right"
+                    >›</button>
+                )}
                 </div>
             </div>
 

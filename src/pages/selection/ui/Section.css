@@ -122,3 +122,31 @@
 .other-sections .other-sections__item:hover .other-sections__name {
     text-decoration: underline;
 }
+
+.other-sections .other-sections__wrap {
+    position: relative;
+}
+
+.other-sections .other-sections__arrow {
+    position: absolute;
+    top: 70px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    padding: 0 0 4px;
+    border: 1px solid #d5d9d9;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.other-sections .other-sections__arrow:hover {
+    background: #f7fafa;
+}
+
+.other-sections .other-sections__arrow--left  { left: 4px; }
+.other-sections .other-sections__arrow--right { right: 4px; }
