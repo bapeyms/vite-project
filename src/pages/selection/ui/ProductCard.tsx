@@ -1,5 +1,8 @@
 import type IProduct from "../../../entities/section/model/IProduct";
 import {useState} from "react";
+import { Stars } from "./Stars";
+import { formatCount } from "../../../shared/lib/formatCount";
+import { formatSales } from "../../../shared/lib/formatSales";
 
 const MAX_COLORS = 6;
 
@@ -17,6 +20,8 @@ export function ProductCard({ product }: { product: IProduct }) {
 
     const variants = product.versions ?? [];
     const hasColors = variants.some(v => v.colorHex || v.color);
+
+    const salesText = product.salesCnt !== undefined ? formatSales(product.salesCnt) : "";
 
     return (
         <div className="product-card">
@@ -58,8 +63,18 @@ export function ProductCard({ product }: { product: IProduct }) {
                 <p>{product.description}</p>
             </div>
             <div className="product-meta">
-                <p>{product.rating} stars ({product.ratingCnt} reviews)</p>
-                <p className="product-sales">{product.salesCnt}</p>
+                {product.rating !== undefined && (
+                    <div className="product-rating">
+                        <span className="product-rating__value">{product.rating}</span>
+                        <Stars rating={product.rating}/>
+                        {product.ratingCnt !== undefined && (
+                            <span className="product-rating__count">
+                                ({formatCount(product.ratingCnt)})
+                                </span>
+                            )}
+                    </div>
+                )}
+                {salesText && <p className="product-sales">{salesText}</p>}
             </div>
         </div>
     );

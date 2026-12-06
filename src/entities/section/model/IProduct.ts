@@ -6,7 +6,7 @@ export default interface IProduct{
   description?: string,
   rating?: number,
   ratingCnt?: number,
-  salesCnt?: string,
+  salesCnt?: number,
   banner?: string,
   imageUrl: string,
   versions: IProductVersion[],

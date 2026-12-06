@@ -7,7 +7,7 @@ import type IProduct from "../../entities/section/model/IProduct";
 import type ICategory from "../../entities/category/model/ICategory";
 import type ICategoryItem from "../../entities/category/model/ICategoryItem";
 
-import './ui/Section.css';
+import './ui/Selection.css';
 import { ProductCard } from "./ui/ProductCard";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 

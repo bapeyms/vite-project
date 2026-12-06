@@ -96,6 +96,7 @@
 }
 
 .product-sales {
+    padding-top: 2px;
     color: #565959;
 }
 
@@ -249,4 +250,43 @@
 .other-sections .other-sections__grid {
     scrollbar-width: thin;
     scrollbar-color: #ccc transparent;
+}
+
+ /* зірки */
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.stars {
+    position: relative;
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.stars__empty {
+    color: #d5d9d9;              
+}
+
+.stars__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #f08804;
+}
+
+.product-rating__count {
+    color: #007185;
+    text-decoration: none;
+}
+
+.product-rating__count:hover {
+    text-decoration: underline;
 }
