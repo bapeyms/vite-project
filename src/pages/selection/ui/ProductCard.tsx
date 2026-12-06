@@ -18,8 +18,7 @@ export function ProductCard({ product }: { product: IProduct }) {
     const visible = versions.slice(0, MAX_COLORS);
     const hiddenCnt = versions.length - visible.length;
 
-    const variants = product.versions ?? [];
-    const hasColors = variants.some(v => v.colorHex || v.color);
+    const hasColors = versions.some(v => v.color);
 
     const salesText = product.salesCnt !== undefined ? formatSales(product.salesCnt) : "";
 
@@ -39,9 +38,9 @@ export function ProductCard({ product }: { product: IProduct }) {
                         key={v.id}
                         type="button"
                         className={"colors" + (v.id === selectedId ? " selected" : "")}
-                        style={{ "--swatch-color": v.colorHex ?? v.color } as React.CSSProperties}
-                        title={v.color}
-                        aria-label={v.color}
+                        style={{ "--swatch-color": v.color } as React.CSSProperties}
+                        title={v.titleAddon}
+                        aria-label={v.titleAddon}
                         aria-pressed={v.id === selectedId}
                         onMouseEnter={() => setHoveredId(v.id)}
                         onFocus={() => setHoveredId(v.id)}
@@ -50,9 +49,9 @@ export function ProductCard({ product }: { product: IProduct }) {
                         />
                         ))}
                     {hiddenCnt > 0 && <span className="colors-more">+{hiddenCnt}</span>}
-                </div>) : variants.length > 1 ? (
+                </div>) : versions.length > 1 ? (
                     <div className="product-colors">
-                        <span className="product-options">{variants.length} options</span>
+                        <span className="product-options">{versions.length} options</span>
                     </div>) : (
                         <div className="product-colors" />
                     )

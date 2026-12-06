@@ -4,5 +4,4 @@ export default interface IProductVersion{
   titleAddon: string,
   price: number,
   stock: number,
-  colorHex: string,
 }

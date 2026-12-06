@@ -3,7 +3,7 @@ import Home from "../../pages/home/Home";
 import About from "../../pages/about/About"
 import Contact from "../../pages/contact/Contact";
 import Layout from "../../widgets/layout/Layout";
-import Section from "../../pages/selection/Selection";
+import Section from "../../pages/selection/Section";
 import NotFound from "../../pages/notfound/NotFound";
 
 export default function App() {

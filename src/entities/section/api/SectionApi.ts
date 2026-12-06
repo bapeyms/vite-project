@@ -213,51 +213,45 @@ const sections: ISection[] = [
         versions: [
           {
             id: "makeup-1-version-1",
-            color: "Fair",
+            color: "#c4b0a0",
             titleAddon: ", 100",
             price: 9.99,
-            stock: 10,
-            colorHex: "#c4b0a0"
+            stock: 10
           },
           {
             id: "makeup-1-version-2",
-            color: "Ivory",
+            color: "#b5a595",
             titleAddon: ", 110",
             price: 9.99,
             stock: 10,
-            colorHex: "#b5a595"
           },
           {
             id: "makeup-1-version-3",
-            color: "Light",
+            color: "#e8bfa0",
             titleAddon: ", 115",
             price: 9.99,
-            stock: 10,
-            colorHex: "#e8bfa0"
+            stock: 10
           },
           {
             id: "makeup-1-version-4",
-            color: "Medium",
+            color: "#d4a584",
             titleAddon: ", 130",
             price: 9.99,
             stock: 10,
-            colorHex: "#d4a584"
           },
           {
             id: "makeup-1-version-5",
-            color: "Brightener",
+            color: "#e5a890",
             titleAddon: ", 160",
             price: 9.99,
-            stock: 10,
-            colorHex: "#e5a890"
+            stock: 10
           },
           {
             id: "makeup-1-version-6",
-            color: "Honey",
+            color: "#e0b070",
             titleAddon: ", 140",
             price: 9.99,
-            stock: 10,
-            colorHex: "#e0b070"
+            stock: 10
           },
         ],
       }
@@ -313,35 +307,31 @@ const sections: ISection[] = [
         versions: [
           {
             id: "jewelry-1-version-1",
-            color: "18K White Gold",
+            color: "#c4b0a0",
             titleAddon: " White Gold",
             price: 41340.00,
-            stock: 10,
-            colorHex: "#c4b0a0"
+            stock: 10
           },
           {
             id: "jewelry-1-version-2",
-            color: "9K Rose Gold",
+            color: "#b5a595",
             titleAddon: " Rose Gold",
             price: 23687.00,
-            stock: 10,
-            colorHex: "#b5a595"
+            stock: 10
           },
           {
             id: "jewelry-1-version-3",
-            color: "9K White Gold",
+            color: "#e8bfa0",
             titleAddon: " White Gold",
             price: 23687.00,
-            stock: 10,
-            colorHex: "#e8bfa0"
+            stock: 10
           },
           {
             id: "jewelry-1-version-4",
-            color: "18K Yellow Gold",
+            color: "#d4a584",
             titleAddon: " Yellow Gold",
             price: 41340.00,
-            stock: 10,
-            colorHex: "#d4a584"
+            stock: 10
           }
         ],
       }
