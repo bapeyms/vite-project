@@ -4,6 +4,8 @@ import { Stars } from "./Stars";
 import { formatCount } from "../../../shared/lib/formatCount";
 import { formatSales } from "../../../shared/lib/formatSales";
 
+import './ProductCard.css'
+
 const MAX_COLORS = 6;
 
 export function ProductCard({ product }: { product: IProduct }) {

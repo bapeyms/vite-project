@@ -1,3 +1,5 @@
+import './Stars.css'
+
 interface StarProps {
     rating?: number;
 }
