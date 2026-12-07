@@ -1,14 +1,19 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useState } from "react";
+
 import Home from "../../pages/home/Home";
 import About from "../../pages/about/About"
 import Contact from "../../pages/contact/Contact";
 import Layout from "../../widgets/layout/Layout";
 import Section from "../../pages/selection/Section";
 import NotFound from "../../pages/notfound/NotFound";
+import type IUser from "../../entities/user/model/IUser";
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function App() {
+  const [user, setUser] = useState<IUser | undefined>();
 
-  return <>
+  return <AppContext.Provider value={{user, setUser}}>
   <BrowserRouter>
 
   <Routes>
@@ -25,5 +30,5 @@ export default function App() {
   </Routes>
 
   </BrowserRouter>
-  </>;
+  </AppContext.Provider>;
 }
