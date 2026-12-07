@@ -1,5 +1,53 @@
+import { useContext, useEffect } from "react";
+import AppContext from "../../features/context/lib/AppContext";
+import { useNavigate } from "react-router-dom";
+import './ui/Profile.css';
+
 export default function Profile() {
-    return <>
-    <h1>PROFILE</h1>
-    </>;
+    const {user, setUser} = useContext(AppContext)
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!user) {
+            navigate("/auth");
+        }
+    }, [user])
+
+    const onExitClick = () => {
+        if(confirm("Підтверджуєте вихід?")) {
+            setUser(undefined);
+        }
+    };
+
+   return <div className="profile-layout">
+    <div className="profile-card">
+        <h1>My Profile</h1>
+
+        {user?.imageUrl
+            ? <img className="profile-avatar" src={user.imageUrl} alt={user.name} />
+            : <div className="profile-avatar">{user?.name.charAt(0)}</div>}
+
+        <h2>{user?.name}</h2>
+
+        <dl className="profile-info">
+            {user?.gender && <>
+                <dt>Gender</dt>
+                <dd>{user.gender === "w" ? "Female" : user.gender === "m" ? "Male" : user.gender}</dd>
+            </>}
+
+            <dt>Email</dt>
+            <dd>{user?.email}</dd>
+
+            <dt>Phone</dt>
+            <dd>{user?.phone}</dd>
+        </dl>
+
+        <button className="profile-exit" onClick={onExitClick}>EXIT</button>
+    </div>
+
+    <aside className="profile-side">
+        <h2>Purchase History</h2>
+        <p>No purchases yet</p>
+    </aside>
+</div>;
 }

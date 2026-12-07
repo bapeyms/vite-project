@@ -17,7 +17,7 @@ export default class UserApi {
                             name: "Mock User",
                             email: "mock@ukr.net",
                             phone: "+380991234567",
-                            imageUrl: "/mock/profileImage.jpg",
+                            imageUrl: "/mocks/profileImage.jpg",
                             gender: "w",
                             token: {
                                 jti: "mock-token-1",

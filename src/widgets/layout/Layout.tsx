@@ -12,6 +12,7 @@ export default function Layout() {
             <Link className="header-nav-link" to="/">Home</Link>
             <Link className="header-nav-link" to="/about">About</Link>
             <Link className="header-nav-link" to="/contact">Contact</Link>
+            <Link className="header-nav-link" to="/auth">Auth</Link>
         </nav>
     </header>
 
@@ -25,6 +26,7 @@ export default function Layout() {
                 <Link className="footer-nav-link" to="/">Home</Link>
                 <Link className="footer-nav-link" to="/about">About</Link>
                 <Link className="footer-nav-link" to="/contact">Contact</Link>
+                <Link className="footer-nav-link" to="/auth">Auth</Link>
             </nav>
         </div>
         <div className="footer-bottom">

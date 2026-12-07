@@ -9,6 +9,8 @@ import Section from "../../pages/selection/Section";
 import NotFound from "../../pages/notfound/NotFound";
 import type IUser from "../../entities/user/model/IUser";
 import AppContext from "../../features/context/lib/AppContext";
+import Auth from "../../pages/auth/Auth";
+import Profile from "../../pages/profile/Profile";
 
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>();
@@ -21,8 +23,11 @@ export default function App() {
     <Route path="/" element={<Layout /> }>
       <Route index element={<Home />} />
       <Route path="about" element={<About />} />
+      <Route path="auth" element={<Auth />} />
       <Route path="contact" element={<Contact />} />
+      <Route path="profile" element={<Profile />} />
       <Route path="section/:slug" element={<Section/>} />
+
       
       <Route path="*" element={<NotFound />} />
     </Route>
