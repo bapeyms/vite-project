@@ -1,7 +1,12 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
+import { useContext } from "react";
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Layout() {
+    const {isBusy} = useContext(AppContext);
+
+
     return <>
     <header className="header">
         <div className="logo">Commerce-241</div>
@@ -33,5 +38,9 @@ export default function Layout() {
             Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
             </div>
     </footer>
+
+    {isBusy && <div className="busy-wrapper">
+        <div className="busy-spinner" role="status" aria-label="Loading"></div>
+    </div>}
 </>;
 }

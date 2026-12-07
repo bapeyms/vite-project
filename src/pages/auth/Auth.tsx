@@ -3,10 +3,11 @@ import './ui/Auth.css';
 import UserApi from "../../entities/user/api/UserApi";
 import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
+import { ButtonTypes, SiteButtons } from "../../features/site_buttons/ui/SiteButtons";
 
 export default function Auth() {
     // вилучаємо дані з провайдера контексту 
-    const {user, setUser} = useContext(AppContext);
+    const {user, setUser, setBusy} = useContext(AppContext);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -21,19 +22,18 @@ export default function Auth() {
     const isFormValid = login.length > 2 && password.length > 2;
     
     const onAuthClick = () => {
+        setBusy(true);
         UserApi.authenticate(login, password)
-        .then((u) => {
-            if (u) {
-                setUser(u);
-            }
-            else {
-                
-                alert("Sign In Denied! Please Check Your Input!")
-            }
-        })
-        .catch((error) => {
-            console.error("Sign In Denied! Please Check Your Input!: " + error);
-        })
+            .then(u => {
+                if (u) {
+                    setUser(u);
+                }
+                else {
+                    alert("Sign In Denied! Please Check Your Input!");
+                }
+            })
+            .catch(error => console.error("Sign In Error: " + error))
+            .finally(() => setBusy(false));
     };
 
    return <div className="auth-general">
@@ -45,10 +45,16 @@ export default function Auth() {
    value={login} onChange={e => setLogin(e.target.value)} />
    <input type="password" placeholder="********"
    value={password} onChange={e => setPassword(e.target.value)} />
-   <button onClick={isFormValid ? onAuthClick : undefined} 
-   className={"form-button " + (isFormValid ? "form-button-active" : "form-button-gray")}>
-        Вхід</button>
+   <SiteButtons 
+   buttonType={isFormValid ? ButtonTypes.primary : ButtonTypes.disabled}
+   title="Bxiд"
+   action={isFormValid ? onAuthClick : undefined}></SiteButtons>
    </div>;
 }
 
-// реактивні форми у реакті - 
+/*
+Реактивні форми - форми з миттєвою реакцією на дії користувача.
+Основна ідея - опрацьовувати усі події зміни (onChange) елементів
+форми та контролювати стан елементів з прийняттям рішення щодо
+активації підсумкової кнопки.
+*/
