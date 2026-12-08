@@ -77,3 +77,29 @@
     color: #666;
     cursor: default;
 }
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+}
+
+.auth-general .auth-remember input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.auth-general .auth-remember input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.auth-remember label {
+    color: #666;
+    cursor: pointer;
+    user-select: none;
+}

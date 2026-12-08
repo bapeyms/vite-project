@@ -1,18 +1,22 @@
-import {useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import type ICategory from "../../entities/category/model/ICategory";
 import { Link } from "react-router-dom";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 import './ui/Home.css';
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Home() {
+    const {setBusy} = useContext(AppContext);
     const [categories, setCategories] = useState<ICategory[]>([]);
 
     useEffect(() => {
-        CategoryApi.getAll().then(setCategories);
+        setBusy(true);
+        CategoryApi.getAll()
+        .then(setCategories)
+        .finally(() => setBusy(false));
     }, []);
 
     return <>
-    <h1 className="page-title">Home page</h1>
     <div className="category-container">
         {categories.map((ctg) => (
             <div key={ctg.title} className="category-block">

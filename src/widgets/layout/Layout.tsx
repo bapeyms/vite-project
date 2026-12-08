@@ -4,20 +4,32 @@ import { useContext } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 
 export default function Layout() {
-    const {isBusy} = useContext(AppContext);
+    const {isBusy, user} = useContext(AppContext);
 
 
     return <>
     <header className="header">
-        <div className="logo">Commerce-241</div>
+        <Link className="logo" to="/" title="Logo">Commerce-241</Link>
         <div className="search">
             <input type="text" placeholder="Search..." />
         </div>
         <nav className="header-nav">
-            <Link className="header-nav-link" to="/">Home</Link>
-            <Link className="header-nav-link" to="/about">About</Link>
-            <Link className="header-nav-link" to="/contact">Contact</Link>
-            <Link className="header-nav-link" to="/auth">Auth</Link>
+            <Link className="header-nav-link" to="/" title="Home">
+            <span className="material-symbols-outlined">home</span></Link>
+            <Link className="header-nav-link" to="/about" title="About">
+            <span className="material-symbols-outlined">
+                page_info</span></Link>
+            <Link className="header-nav-link" to="/contact" title="Contact">
+            <span className="material-symbols-outlined">import_contacts</span></Link>
+            {user
+    ? <Link className="header-nav-link" to="/profile" title={user.name}>
+        {user.imageUrl
+            ? <img className="header-avatar" src={user.imageUrl} alt={user.name} />
+            : <span className="header-avatar">{user.name.charAt(0)}</span>}
+      </Link>
+    : <Link className="header-nav-link" to="/auth" title="Auth">
+        <span className="material-symbols-outlined">account_circle</span>
+      </Link>}
         </nav>
     </header>
 

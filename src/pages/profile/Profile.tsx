@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import './ui/Profile.css';
+import UserService from "../../entities/user/lib/UserService";
 
 export default function Profile() {
     const {user, setUser} = useContext(AppContext)
@@ -15,6 +16,7 @@ export default function Profile() {
 
     const onExitClick = () => {
         if(confirm("Підтверджуєте вихід?")) {
+            UserService.deleteLocal();
             setUser(undefined);
         }
     };
