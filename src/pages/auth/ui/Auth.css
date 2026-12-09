@@ -103,3 +103,22 @@
     cursor: pointer;
     user-select: none;
 }
+
+.auth-general input.invalid {
+    border-color: #b3244f;
+}
+
+.auth-general input.invalid:focus {
+    box-shadow: 0 0 0 3px rgb(179 36 79 / 25%);
+}
+
+.auth-error {
+    align-self: flex-start;
+    color: #b3244f;
+    font-size: 0.85rem;
+}
+
+.auth-error ul {
+    margin: 4px 0 0;
+    padding-left: 20px;
+}

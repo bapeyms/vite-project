@@ -21,7 +21,8 @@ export default function Auth() {
     const [password, setPassword] = useState("");
     const [isRemember, setRemember] = useState(false);
 
-    const isFormValid = login.length > 2 && password.length > 2;
+    const [loginTouched, setLoginTouched] = useState(false);
+    const [passwordTouched, setPasswordTouched] = useState(false);
     
     const onAuthClick = () => {
         setBusy(true);
@@ -42,6 +43,40 @@ export default function Auth() {
             .finally(() => setBusy(false));
     };
 
+    const validateLogin = (value: string): string | undefined => {
+        if (value.length === 0)
+            return "Login is required";
+        if (/\s/.test(value))
+            return "Login must not contain spaces";
+        if (!/^[A-Za-z0-9]+$/.test(value))
+            return "Login may contain only Latin letters and digits";
+        if (value.length < 3)
+            return "Login must be at least 3 characters";
+
+        return undefined;
+    }
+
+    const validatePassword = (value: string): string[] => {
+        const errors: string[] = [];
+        if (value.length < 8)
+            errors.push("at least 8 characters");
+        if (!/[A-Z]/.test(value))
+            errors.push("an uppercase letter")
+        if (!/[a-z]/.test(value))
+            errors.push("a lowercase letter")
+        if (!/[1-9]/.test(value))
+            errors.push("a digit")
+        if (!/[^A-Za-z0-9\s]/.test(value)) 
+            errors.push("a special character");
+        if (/\s/.test(value))
+            errors.push("no spaces");
+        return errors;
+    }
+
+    const loginError = loginTouched ? validateLogin(login) : undefined;
+    const passwordError = passwordTouched ? validatePassword(password) : [];
+    const isFormValid = validateLogin(login) === undefined && validatePassword(password).length === 0;
+
    return <div className="auth-general">
 
     <div className="auth-title">
@@ -49,11 +84,30 @@ export default function Auth() {
         <h4>to your profile</h4>
     </div>
 
-   <input type="text" placeholder="Login"
-   value={login} onChange={e => setLogin(e.target.value)} />
+   <input type="text" 
+        placeholder="Login"
+        className={loginError ? "invalid" : ""}
+        aria-invalid={!!loginError}
+        value={login} 
+        onChange={e => setLogin(e.target.value)}
+        onBlur={() => setLoginTouched(true)} />
+        {loginError && 
+        <div className="auth-error">{loginError}</div>}
 
-   <input type="password" placeholder="********"
-   value={password} onChange={e => setPassword(e.target.value)} />
+   <input type="password" 
+        placeholder="********"
+        className={passwordError.length > 0 ? "invalid" : ""}
+        aria-invalid={passwordError.length > 0}
+        value={password} 
+        onChange={e => setPassword(e.target.value)}
+        onBlur={() => setPasswordTouched(true)} />
+        {passwordError.length > 0 &&
+        <div className="auth-error">
+            Password must contain: 
+            <ul>
+                {passwordError.map(e => <li key={e}>{e}</li>)}
+            </ul>
+        </div>}
    
    <div className="auth-remember">
     <input type="checkbox" checked={isRemember} id="remember"
@@ -63,7 +117,7 @@ export default function Auth() {
 
    <SiteButtons 
    buttonType={isFormValid ? ButtonTypes.primary : ButtonTypes.disabled}
-   title="Bxiд"
+   title="Sign in"
    action={isFormValid ? onAuthClick : undefined}></SiteButtons>
 
    </div>;

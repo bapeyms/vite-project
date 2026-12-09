@@ -10,7 +10,7 @@ export default class UserApi {
                 if (login.length == 0 || password.length == 0) {
                     reject("Invalid Creadentials!");
                 }
-                else if (login == 'user' && password == '123') {
+                else if (login == 'user' && password == 'Testtest1!') {
                     const now = new Date().getTime();
                         resolve({
                             id: 'user-1',
