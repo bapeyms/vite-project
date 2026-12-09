@@ -3,28 +3,51 @@
 import Base64 from "../../../shared/base64/Base64";
 import type IUser from "../model/IUser";
 
-export default class UserSevrice {
+export default class UserService {
     static #userKey: string = "user-241";
 
     static saveLocal (user: IUser): void {
         window.localStorage.setItem(
-            UserSevrice.#userKey,
+            UserService.#userKey,
             Base64.encode(JSON.stringify(user))
         );
     }
 
     static loadLocal (): IUser | undefined {
-        let user = window.localStorage.getItem(
-            UserSevrice.#userKey
+        let data = window.localStorage.getItem(
+            UserService.#userKey
         );
-        if (user == null)
+        if (data == null)
             return undefined
-        return JSON.parse(Base64.decode(user));
+
+        try {
+            return JSON.parse(Base64.decode(data)) as IUser;
+        }
+        catch {
+            UserService.deleteLocal();
+            return undefined;
+        }
+    }
+
+    static isTokenValid(user: IUser, reserveMs: number = 60_000): boolean {
+        const exp = Number(user.token?.exp);
+        return Number.isFinite(exp) && exp - Date.now() > reserveMs;
+    }
+
+    static restoreLocal() : IUser | undefined {
+        const user = UserService.loadLocal();
+        if (!user)
+            return undefined;
+        if (!UserService.isTokenValid(user)) {
+            UserService.deleteLocal();
+            return undefined;
+        }
+        return user;
     }
 
     static deleteLocal(): void {
        window.localStorage.removeItem(
-        UserSevrice.#userKey
+        UserService.#userKey
        );
     }
 }

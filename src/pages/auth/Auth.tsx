@@ -4,7 +4,7 @@ import UserApi from "../../entities/user/api/UserApi";
 import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import { ButtonTypes, SiteButtons } from "../../features/site_buttons/ui/SiteButtons";
-import UserSevrice from "../../entities/user/lib/UserService";
+import UserService from "../../entities/user/lib/UserService";
 
 export default function Auth() {
     // вилучаємо дані з провайдера контексту 
@@ -31,7 +31,7 @@ export default function Auth() {
                 if (u) {
                     if(isRemember){
                         // збереження даних до локального сховища
-                        UserSevrice.saveLocal(u);
+                        UserService.saveLocal(u);
                     }
                     setUser(u);
                 }

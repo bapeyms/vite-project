@@ -6,7 +6,7 @@ import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
 
 export default function App() {
-  const [user, setUser] = useState<IUser | undefined>();
+  const [user, setUser] = useState<IUser | undefined>(() => UserService.restoreLocal());
   const [isBusy, setBusy] = useState<boolean>(false);
   
   // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх

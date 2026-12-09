@@ -6,7 +6,6 @@ import AppContext from "../../features/context/lib/AppContext";
 export default function Layout() {
     const {isBusy, user} = useContext(AppContext);
 
-
     return <>
     <header className="header">
         <Link className="logo" to="/" title="Logo">Commerce-241</Link>
