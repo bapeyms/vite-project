@@ -1,3 +1,7 @@
+:root {
+    --footer-height: 215px;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -179,4 +183,47 @@ main {
 
 .header-nav-link:hover .header-avatar {
     box-shadow: 0 0 0 3px rgb(142 36 142 / 30%);
+}
+
+.toaster-container {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--footer-height) + 16px);   /* над футером */
+    z-index: 101;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;   /* контейнер не блокує кліки по сторінці */
+}
+
+.toast-view {
+    box-sizing: border-box;
+    max-width: min(480px, 100%);
+    padding: 12px 20px;
+    border-radius: 12px;
+    background-color: #6a176a;
+    color: snow;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+    pointer-events: auto;
+    animation: toast-in 0.25s ease-out;
+}
+
+.toast-view-normal {
+    background-color: #f3e5f3;
+}
+.toast-view-urgent {
+    background-color: palevioletred;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

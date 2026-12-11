@@ -15,13 +15,14 @@ export default function Layout(
         // console.log(toastQueue, shownToast);
         if (toastQueue.length > 0) {
             if (!shownToast) {
-                setShownToast(toastQueue[0]);
+                let toast = toastQueue[0];
+                setShownToast(toast);
                 setTimeout(
                     () => {
-                        setToastQueue((prev) => prev.slice(1)),
+                        setToastQueue((prev) => prev.filter((t => t.id != toast.id))),
                         setShownToast(undefined);
                     },
-                    (toastQueue[0].interval ?? 3) * 1000
+                    (toast.interval ?? 3) * 1000
                 );
             }
         } 
@@ -68,12 +69,16 @@ export default function Layout(
         </div>
         <div className="footer-bottom">
             Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
-            --{toastQueue.length}-- ~~{shownToast?.message}~~
+            --{toastQueue.length}--
             </div>
     </footer>
 
     {isBusy && <div className="busy-wrapper">
         <div className="busy-spinner" role="status" aria-label="Loading"></div>
+    </div>}
+
+    {shownToast && <div className="toaster-container">
+        <div className={"toast-view toast-view- " + (shownToast.isUrgent ? "urgent" : "normal")}>{shownToast.message}</div>
     </div>}
 </>;
 }
