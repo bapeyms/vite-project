@@ -6,6 +6,7 @@ const AppContext = createContext<IAppContext>({
     setUser(_) {throw "setUser Not Implemented";},
     isBusy: false,
     setBusy(_) {throw "setBusy Not Implemented";},
+    addToast(_) {throw "addToast Not Implemented";}
 });
 
 export default AppContext;

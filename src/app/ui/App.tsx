@@ -4,10 +4,15 @@ import type IUser from "../../entities/user/model/IUser";
 import AppContext from "../../features/context/lib/AppContext";
 import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
+import type IToast from "../../features/toast/model/IToast";
 
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>(() => UserService.restoreLocal());
   const [isBusy, setBusy] = useState<boolean>(false);
+  const [toastQueue, setToastQueue] = useState<IToast[]>([]);
+  const addToast = (toast: IToast): void => {
+    setToastQueue([...toastQueue, toast])
+  };
   
   // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх
   useEffect(() => {
@@ -19,8 +24,8 @@ export default function App() {
     }
   }, [])
 
-  return <AppContext.Provider value={{user, setUser, isBusy, setBusy}}>
-    <Router />
+  return <AppContext.Provider value={{addToast, user, setUser, isBusy, setBusy}}>
+    <Router toastQueue={toastQueue} setToastQueue={setToastQueue}/>
   </AppContext.Provider>;
 }
 

@@ -1,10 +1,31 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
+import type IToast from "../../features/toast/model/IToast";
 
-export default function Layout() {
+export default function Layout(
+    {toastQueue, setToastQueue}: 
+    {toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>>}) {
+
     const {isBusy, user} = useContext(AppContext);
+    const [shownToast, setShownToast] = useState<IToast | undefined>();
+
+    useEffect(() => {
+        // console.log(toastQueue, shownToast);
+        if (toastQueue.length > 0) {
+            if (!shownToast) {
+                setShownToast(toastQueue[0]);
+                setTimeout(
+                    () => {
+                        setToastQueue((prev) => prev.slice(1)),
+                        setShownToast(undefined);
+                    },
+                    (toastQueue[0].interval ?? 3) * 1000
+                );
+            }
+        } 
+    }, [toastQueue])
 
     return <>
     <header className="header">
@@ -47,6 +68,7 @@ export default function Layout() {
         </div>
         <div className="footer-bottom">
             Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+            --{toastQueue.length}-- ~~{shownToast?.message}~~
             </div>
     </footer>
 
