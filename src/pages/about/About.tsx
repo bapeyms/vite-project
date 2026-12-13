@@ -4,29 +4,36 @@ import AppContext from "../../features/context/lib/AppContext";
 
 export default function About() {
     const {addToast} = useContext(AppContext);
-    const onPrimamaryClick = () => {
+    const onPrimaryClick = () => {
         addToast({
-            message: "Default toast " + Math.random()
+            title: "Demo",
+            message: "Default toast",
+            type: "info"
         });
     };
-
+    
     const onSecondaryClick = () => {
         addToast({
-            message: "Long toast " + Math.random(),
-            interval: 10
+            title: "Demo",
+            message: "Long toast, TAP ME!",
+            type: "warning",
+            interval: 10,
+            action: () => alert("Toast clicked!")
         });
     };
 
     const onDangerClick = () => {
         addToast({
-            message: "Urgent toast " + Math.random(),
+            title: "Demo",
+            message: "Urgent toast",
+            type: "error",
             isUrgent: true
         });
     };
 
     return <>
     <h1>ITSTEP University</h1>
-    <SiteButtons action={onPrimamaryClick} title="Button" buttonType={ButtonTypes.primary} />
+    <SiteButtons action={onPrimaryClick} title="Button" buttonType={ButtonTypes.primary} />
     <SiteButtons action={onSecondaryClick} title="Button" buttonType={ButtonTypes.secondary} />
     <SiteButtons title="Button" buttonType={ButtonTypes.disabled} />
     <SiteButtons action={onDangerClick} title="Button" buttonType={ButtonTypes.danger} />

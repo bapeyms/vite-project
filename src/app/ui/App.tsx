@@ -11,16 +11,15 @@ export default function App() {
   const [isBusy, setBusy] = useState<boolean>(false);
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
   const addToast = (toast: IToast): void => {
-    if (!toast.id) {
-      toast.id = Math.random();
-    }
-    if (toast.isUrgent) {
-      setToastQueue([toast, ...toastQueue]);
-    }
-    else {
-      setToastQueue([...toastQueue, toast]);
-    }
-  };
+    const item: IToast = { ...toast, id: toast.id ?? crypto.randomUUID() };
+
+    setToastQueue(prev => {
+        if (!item.isUrgent)
+            return [...prev, item];
+        const lastUrgent = prev.map(t => t.isUrgent).lastIndexOf(true);
+        return [...prev.slice(0, lastUrgent + 1), item, ...prev.slice(lastUrgent + 1)];
+    });
+};
   
   // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх
   useEffect(() => {

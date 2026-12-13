@@ -189,32 +189,60 @@ main {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(var(--footer-height) + 16px);   /* над футером */
+    bottom: calc(var(--footer-height, 0px) + 24px);
     z-index: 101;
     display: flex;
     justify-content: center;
     padding: 0 16px;
-    pointer-events: none;   /* контейнер не блокує кліки по сторінці */
+    pointer-events: none;
 }
 
 .toast-view {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     box-sizing: border-box;
+    min-width: min(280px, 100%);
     max-width: min(480px, 100%);
     padding: 12px 20px;
     border-radius: 12px;
     background-color: #6a176a;
     color: snow;
     font-size: 0.95rem;
+    line-height: 1.4;
     box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
     pointer-events: auto;
-    animation: toast-in 0.25s ease-out;
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.2s;
+    animation: toast-in 0.3s ease-out;
 }
 
-.toast-view-normal {
-    background-color: #f3e5f3;
+.toast-view:hover {
+    filter: brightness(1.1);
 }
-.toast-view-urgent {
-    background-color: palevioletred;
+
+.toast-closing {
+    animation: toast-out 0.3s ease-in forwards;
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.toast-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.toast-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
 }
 
 @keyframes toast-in {
@@ -225,5 +253,16 @@ main {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(12px);
     }
 }

@@ -1,8 +1,19 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 import type IToast from "../../features/toast/model/IToast";
+
+const FADE_MS = 300;
+const TOAST_ICONS = {
+    info: "info",
+    warning: "warning",
+    error: "report"
+} as const;
+const TOAST_COLORS = {
+    normal: ["#6a176a", "#3f3d9e", "#1f7a6d", "#2a62a8"],
+    urgent: ["#b3244f", "#c2410c", "#9f1239"]
+}
 
 export default function Layout(
     {toastQueue, setToastQueue}: 
@@ -10,23 +21,51 @@ export default function Layout(
 
     const {isBusy, user} = useContext(AppContext);
     const [shownToast, setShownToast] = useState<IToast | undefined>();
+    const [isClosing, setClosing] = useState(false);
+    const [toastColor, setToastColor] = useState(TOAST_COLORS.normal[0]);
+    const lastColor = useRef<Record<string, string>>({});
+
+    const pickColor = (isUrgent: boolean): string => {
+        const key = isUrgent ? "urgent" : "normal";
+        const options = TOAST_COLORS[key].filter(c => c !== lastColor.current[key]);
+        const color = options[Math.floor(Math.random() * options.length)];
+        lastColor.current[key] = color;
+        return color;
+    };
 
     useEffect(() => {
-        // console.log(toastQueue, shownToast);
-        if (toastQueue.length > 0) {
-            if (!shownToast) {
-                let toast = toastQueue[0];
-                setShownToast(toast);
-                setTimeout(
-                    () => {
-                        setToastQueue((prev) => prev.filter((t => t.id != toast.id))),
-                        setShownToast(undefined);
-                    },
-                    (toast.interval ?? 3) * 1000
-                );
-            }
-        } 
-    }, [toastQueue])
+        if (shownToast || toastQueue.length === 0)
+            return;
+
+        const next = toastQueue[0];
+        setToastQueue(prev => prev.filter(t => t.id !== next.id));
+        setToastColor(pickColor(!!next.isUrgent));
+        setShownToast(next);
+    }, [toastQueue, shownToast]);
+
+    useEffect(() => {
+        if (!shownToast || isClosing)
+            return;
+        const id = setTimeout(() => setClosing(true), (shownToast.interval ?? 3) * 1000);
+        return () => clearTimeout(id);
+    }, [shownToast, isClosing])
+
+    useEffect(() => {
+        if (!isClosing)
+            return;
+        const id = setTimeout(() => {
+            setShownToast(undefined);
+            setClosing(false);
+        }, FADE_MS);
+        return () => clearTimeout(id);
+    }, [isClosing])
+
+    const onToastClick = () => {
+        if (!shownToast || isClosing)
+            return;
+        shownToast.action?.();
+        setClosing(true);
+    };
 
     return <>
     <header className="header">
@@ -69,7 +108,6 @@ export default function Layout(
         </div>
         <div className="footer-bottom">
             Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
-            --{toastQueue.length}--
             </div>
     </footer>
 
@@ -78,7 +116,19 @@ export default function Layout(
     </div>}
 
     {shownToast && <div className="toaster-container">
-        <div className={"toast-view toast-view- " + (shownToast.isUrgent ? "urgent" : "normal")}>{shownToast.message}</div>
+        <div key={shownToast.id}
+             className={"toast-view" + (isClosing ? " toast-closing" : "")}
+             style={{ backgroundColor: toastColor }}
+             role={shownToast.type === "error" ? "alert" : "status"}
+             onClick={onToastClick}>
+            <span className="material-symbols-outlined toast-icon">
+                {TOAST_ICONS[shownToast.type ?? "info"]}
+            </span>
+            <div className="toast-body">
+                {shownToast.title && <div className="toast-title">{shownToast.title}</div>}
+                <div className="toast-message">{shownToast.message}</div>
+            </div>
+        </div>
     </div>}
 </>;
 }
