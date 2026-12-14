@@ -1,17 +1,50 @@
 import type IProduct from "../../../entities/section/model/IProduct";
-import {useState} from "react";
+import {useContext, useState} from "react";
 import { Stars } from "./Stars";
 import { formatCount } from "../../../shared/lib/formatCount";
 import { formatSales } from "../../../shared/lib/formatSales";
 
 import './ProductCard.css'
+import { ButtonTypes, SiteButtons } from "../../../features/site_buttons/ui/SiteButtons";
+import AppContext from "../../../features/context/lib/AppContext";
+import { useNavigate } from "react-router-dom";
 
 const MAX_COLORS = 6;
 
 export function ProductCard({ product }: { product: IProduct }) {
+    const {addToast, activeCart, setActiveCart} = useContext(AppContext);
+    const navigate = useNavigate();
+
     const versions = product.versions ?? [];
+
     const [selectedId, setSelectedId] = useState(versions[0]?.id);
+    const selectedVersion = versions.find(v => v.id === selectedId);
     const [hoveredId, setHoveredId] = useState<string | null>(null);
+    
+   const isInCart = !!selectedVersion
+    && activeCart.items.some(i => i.productVersion.id === selectedVersion.id);
+    
+    const toCartClick = () => {
+        if (isInCart) {
+            navigate("/cart");
+            return;
+        }
+        if (!selectedVersion) {
+            return;
+        }
+        const items = [
+            ...activeCart.items,
+            { 
+                id: "",
+                productVersion: selectedVersion,
+                quantity: 1, 
+                price: selectedVersion.price 
+            }
+        ];
+        const price = items.reduce((sum, ci) => sum + ci.price * ci.quantity, 0);
+        setActiveCart({ ...activeCart, items, price });
+        addToast({ title: "Cart", message: product.title + (selectedVersion.titleAddon ?? "") + " added to cart", type: "info" });
+    };
 
     // Визначаємо, яка версія продукту повинна бути відображена на основі станів selectedId та hoveredId
     const shown = versions.find(v => v.id === (hoveredId ?? selectedId));
@@ -76,6 +109,13 @@ export function ProductCard({ product }: { product: IProduct }) {
                     </div>
                 )}
                 {salesText && <p className="product-sales">{salesText}</p>}
+            </div>
+            <div className="product-actions">
+                {!selectedVersion
+                ? <SiteButtons title="Unavailable" buttonType={ButtonTypes.disabled} />
+                : isInCart
+                ? <SiteButtons title="To Cart" buttonType={ButtonTypes.secondary} action={() => navigate("/cart")} />
+                : <SiteButtons title="Buy" buttonType={ButtonTypes.primary} action={toCartClick} />}
             </div>
         </div>
     );

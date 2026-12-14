@@ -266,3 +266,25 @@ main {
         transform: translateY(12px);
     }
 }
+
+.cart-icon {
+    position: relative;
+    display: inline-flex;
+}
+
+.cart-icon svg {
+    display: block;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    left: 1px;
+    width: 24px;
+    text-align: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 12px;
+    pointer-events: none;
+}

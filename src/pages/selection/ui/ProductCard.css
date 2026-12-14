@@ -41,7 +41,6 @@
     object-fit: contain;
 }
 
-/* кольори / options */
 .product-colors {
     display: flex;
     align-items: center;
@@ -137,4 +136,16 @@
 .product-sales {
     padding-top: 2px;
     color: #565959;
+}
+
+.product-actions {
+    margin-top: auto;
+    padding: 12px;
+}
+
+.product-actions .site-button {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 600;
 }

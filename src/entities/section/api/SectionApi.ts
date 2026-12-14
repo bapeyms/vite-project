@@ -254,7 +254,190 @@ const sections: ISection[] = [
             stock: 10
           },
         ],
-      }
+      },
+      {
+      id: "makeup-2",
+      title: "Maybelline Lash Sensational Sky High Mascara, Volumizing",
+      description: "Lengthening, Defining, Curling, Multiplying, Buildable Mascara Formula, Up to 24HR Wear",
+      rating: 4.5,
+      ratingCnt: 194068,
+      salesCnt: 30000,
+      banner: "#1 Best Seller",
+      imageUrl: "/makeup-3.webp",
+      versions: [
+        {
+          id: "makeup-2-version-1",
+          color: "#111111",
+          titleAddon: ", Blackest Black",
+          price: 14.85,
+          stock: 10
+        },
+        {
+          id: "makeup-2-version-2",
+          color: "#3b3fd1",
+          titleAddon: ", Blue Mist",
+          price: 16.97,
+          stock: 10
+        },
+        {
+          id: "makeup-2-version-3",
+          color: "#2b2b2b",
+          titleAddon: ", Very Black",
+          price: 16.95,
+          stock: 10
+        },
+        {
+          id: "makeup-2-version-4",
+          color: "#7a2a55",
+          titleAddon: ", Burgundy Haze",
+          price: 10.82,
+          stock: 10
+        },
+        {
+          id: "makeup-2-version-5",
+          color: "#2f5d3a",
+          titleAddon: ", Forest Green",
+          price: 10.09,
+          stock: 10
+        },
+        {
+          id: "makeup-2-version-6",
+          color: "#4a2d6b",
+          titleAddon: ", Deep Plum",
+          price: 7.10,
+          stock: 10
+        },
+      ],
+    },
+    {
+      id: "makeup-3",
+      title: "e.l.f. Monochromatic Multi Stick, Cream-to-Powder",
+      description: "Creamy & Blendable for Eyes, Lips & Cheeks, Adds Shimmer, Lightweight Buildable Finish, Travel-Friendly, Vegan & Cruelty-Free",
+      rating: 4.4,
+      ratingCnt: 100684,
+      salesCnt: 8000,
+      banner: "Amazon's Choice",
+      imageUrl: "/makeup-2.webp",
+      versions: [
+        {
+          id: "makeup-3-version-1",
+          color: "#dc828a",
+          titleAddon: ", Dazzling Peony",
+          price: 12.65,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-2",
+          color: "#b05a50",
+          titleAddon: ", Spicy Mocha",
+          price: 12.94,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-3",
+          color: "#e0605c",
+          titleAddon: ", Coral Crush",
+          price: 6.00,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-4",
+          color: "#d98578",
+          titleAddon: ", Pretty Peach",
+          price: 6.00,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-5",
+          color: "#d98e66",
+          titleAddon: ", Golden Apricot",
+          price: 6.00,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-6",
+          color: "#8f0a14",
+          titleAddon: ", Berry Wine",
+          price: 6.00,
+          stock: 10
+        },
+        {
+          id: "makeup-3-version-7",
+          color: "#a8283c",
+          titleAddon: ", Cherry Red",
+          price: 5.98,
+          stock: 10
+        },
+      ],
+    },
+    {
+      id: "makeup-4",
+      title: "NYX PROFESSIONAL MAKEUP Buttermelt Powder Blush",
+      description: "Fade and Transfer-Resistant Blush, Up to 12HR Make Up Wear, Vegan Formula",
+      rating: 4.6,
+      ratingCnt: 15523,
+      salesCnt: 5000,
+      banner: "Amazon's Choice",
+      imageUrl: "/makeup-4.webp",
+      versions: [
+        {
+          id: "makeup-4-version-1",
+          color: "#c25a6a",
+          titleAddon: ", 06 For The Butta",
+          price: 19.97,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-2",
+          color: "#f05fb0",
+          titleAddon: ", 02 Butta Than Ever",
+          price: 21.69,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-3",
+          color: "#f58fb5",
+          titleAddon: ", 03 Butta Together",
+          price: 21.99,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-4",
+          color: "#f4636a",
+          titleAddon: ", 04 Butta Cup",
+          price: 21.15,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-5",
+          color: "#e2447c",
+          titleAddon: ", 05 Butta Off",
+          price: 19.97,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-6",
+          color: "#e8456f",
+          titleAddon: ", 07 Butta Me Up",
+          price: 21.49,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-7",
+          color: "#d0605a",
+          titleAddon: ", 08 Butta Fly",
+          price: 19.95,
+          stock: 10
+        },
+        {
+          id: "makeup-4-version-8",
+          color: "#b8374a",
+          titleAddon: ", 09 Butta Rouge",
+          price: 19.97,
+          stock: 10
+        },
+      ],
+    }
     ]
   },
   {
