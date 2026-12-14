@@ -19,11 +19,11 @@ export default function Home() {
     return <>
     <div className="category-container">
         {categories.map((ctg) => (
-            <div key={ctg.title} className="category-block">
+            <div key={ctg.id} className="category-block">
                 <h2>{ctg.title}</h2>
                 <div className="category-grid">
                     {ctg.items.map((item) => (
-                        <div key={item.subTitle} className="category-item">
+                        <div key={item.id} className="category-item">
                             <Link to={`/section/${item.href}`}>
                                 <img src={item.imageUrl} alt={item.subTitle} />
                                 <span>{item.subTitle}</span>

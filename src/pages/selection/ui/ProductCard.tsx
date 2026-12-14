@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: IProduct }) {
             ...activeCart.items,
             { 
                 id: Math.random().toString(),
-                productVersion: selectedVersion,
+                productVersion: { ...selectedVersion, product },
                 quantity: 1, 
                 price: selectedVersion.price 
             }
@@ -46,10 +46,8 @@ export function ProductCard({ product }: { product: IProduct }) {
         addToast({ title: "Cart", message: product.title + (selectedVersion.titleAddon ?? "") + " added to cart", type: "info" });
     };
 
-    // Визначаємо, яка версія продукту повинна бути відображена на основі станів selectedId та hoveredId
     const shown = versions.find(v => v.id === (hoveredId ?? selectedId));
 
-    // Відображаємо лише перші MAX_COLORS версій продукту, а решту ховаємо
     const visible = versions.slice(0, MAX_COLORS);
     const hiddenCnt = versions.length - visible.length;
 

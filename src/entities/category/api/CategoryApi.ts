@@ -170,7 +170,7 @@ const categories: ICategory[] = [
     },
     {
         id: "6",
-        title: "Up to 50% off boots",
+        title: "Up to 50% off accessories",
         items: [
             {
                 id: "jewelry",
