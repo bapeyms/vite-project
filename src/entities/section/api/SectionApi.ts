@@ -385,56 +385,64 @@ const sections: ISection[] = [
           color: "#c25a6a",
           titleAddon: ", 06 For The Butta",
           price: 19.97,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
         {
           id: "makeup-4-version-2",
           color: "#f05fb0",
           titleAddon: ", 02 Butta Than Ever",
           price: 21.69,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4-version-2.jpg"
         },
         {
           id: "makeup-4-version-3",
           color: "#f58fb5",
           titleAddon: ", 03 Butta Together",
           price: 21.99,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4-version-3.jpg"
         },
         {
           id: "makeup-4-version-4",
           color: "#f4636a",
           titleAddon: ", 04 Butta Cup",
           price: 21.15,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
         {
           id: "makeup-4-version-5",
           color: "#e2447c",
           titleAddon: ", 05 Butta Off",
           price: 19.97,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
         {
           id: "makeup-4-version-6",
           color: "#e8456f",
           titleAddon: ", 07 Butta Me Up",
           price: 21.49,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
         {
           id: "makeup-4-version-7",
           color: "#d0605a",
           titleAddon: ", 08 Butta Fly",
           price: 19.95,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
         {
           id: "makeup-4-version-8",
           color: "#b8374a",
           titleAddon: ", 09 Butta Rouge",
           price: 19.97,
-          stock: 10
+          stock: 10,
+          imageUrl: "/makeup-4.webp"
         },
       ],
     }

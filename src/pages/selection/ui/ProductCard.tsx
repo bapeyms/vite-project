@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: IProduct }) {
         const items = [
             ...activeCart.items,
             { 
-                id: "",
+                id: Math.random().toString(),
                 productVersion: selectedVersion,
                 quantity: 1, 
                 price: selectedVersion.price 
