@@ -10,5 +10,6 @@ export default interface IProduct{
   banner?: string,
   imageUrl: string,
   versions: IProductVersion[],
-  price?: number
+  price?: number,
+  stock?: number
 }

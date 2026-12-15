@@ -8,6 +8,7 @@ import './ProductCard.css'
 import { ButtonTypes, SiteButtons } from "../../../features/site_buttons/ui/SiteButtons";
 import AppContext from "../../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
+import type IProductVersion from "../../../entities/section/model/IProductVersion";
 
 const MAX_COLORS = 6;
 
@@ -16,9 +17,21 @@ export function ProductCard({ product }: { product: IProduct }) {
     const navigate = useNavigate();
 
     const versions = product.versions ?? [];
-
+    const defaultVersion: IProductVersion | undefined = product.price !== undefined
+    ? {
+        id: product.id + "-default",
+        titleAddon: "",
+        price: product.price,
+        stock: product.stock ?? 1,
+        imageUrl: product.imageUrl
+    }
+    : undefined;
+    
     const [selectedId, setSelectedId] = useState(versions[0]?.id);
-    const selectedVersion = versions.find(v => v.id === selectedId);
+    const selectedVersion = versions.length === 0
+    ? defaultVersion
+    : versions.find(v => v.id === selectedId);
+
     const [hoveredId, setHoveredId] = useState<string | null>(null);
     
    const isInCart = !!selectedVersion

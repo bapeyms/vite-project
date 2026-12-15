@@ -1,34 +1,52 @@
 import { useContext } from 'react'
-import './ui/Card.css'
+import './ui/Cart.css'
 import AppContext from '../../features/context/lib/AppContext'
 import type ICartItem from '../../entities/cart/model/ICartItem';
+import CartService from '../../entities/cart/lib/CartService';
+import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
 
 export default function Cart() {
     const {activeCart, setActiveCart} = useContext(AppContext);
 
+    // предикат повертає або тру або фолс
     const decClick = (ci:ICartItem) => {
         if(ci.quantity <= 1)
             return;
-        let items = activeCart.items.map(item => 
-            item.id == ci.id
+        const items = activeCart.items.map(item => 
+            item.id === ci.id
             ? {...item, quantity: item.quantity - 1}
             : item
         );
-        const price = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-        let newCart = {...activeCart};
-        // предикат повертає або тру або фолс
-        newCart.items.find(item => item.id == ci.id)!.quantity--;
-        setActiveCart(newCart);
+        setActiveCart(CartService.calcPrices2({...activeCart, items}));
 
     };
     const incClick = (ci:ICartItem) => {
         if(ci.quantity >= ci.productVersion.stock)
             return;
-        let newCart = {...activeCart};
-        newCart.items.find(item => item.id == ci.id)!.quantity++;
-        setActiveCart(newCart);
+        const items = activeCart.items.map(item => 
+            item.id === ci.id
+            ? {...item, quantity: item.quantity + 1}
+            : item
+        );
+        setActiveCart(CartService.calcPrices2({...activeCart, items}));
     };
+    const totalQty = activeCart.items.reduce((sum, i) => sum + i.quantity, 0);
     
+    const delClick = (ci: ICartItem) => {
+        if (confirm("Are you sure that you want to delete this item?")) {
+            const items = activeCart.items.filter(item => item.id !== ci.id);
+            setActiveCart(CartService.calcPrices2({ ...activeCart, items }));
+        }
+    };
+
+    const DELIVERY_FREE_FROM = 1000;   // безкоштовна доставка від цієї суми
+const DELIVERY_PRICE = 70;         // вартість доставки, підставте свою
+
+const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
+const discount = fullPrice - activeCart.price;
+const delivery = activeCart.price >= DELIVERY_FREE_FROM || activeCart.items.length === 0 ? 0 : DELIVERY_PRICE;
+const toPay = activeCart.price + delivery;
+
     return <>
     <h1>My Cart</h1>
     {activeCart.items.length === 0
@@ -47,6 +65,8 @@ export default function Cart() {
             {activeCart.items.map(ci => {
                 const v = ci.productVersion;
                 const image = v.imageUrl ?? v.product?.imageUrl;
+                const full = v.price * ci.quantity;
+                const saved = Math.round((full - ci.price) * 100) / 100;
                 
                 return <div key={ci.id} className='cart-item-row'>
                     <div className='cart-col-1'>
@@ -57,7 +77,7 @@ export default function Cart() {
                         <p>{v.product?.description}</p>
                     </div>
                     <div className='cart-col-3' data-label="Price">
-                        {ci.price.toFixed(2)}
+                        {v.price.toFixed(2)}
                     </div>
                     <div className='cart-col-4' data-label="Quantity">
                         <div onClick={() => decClick(ci)} className={'quantity-button quantity-button' + (ci.quantity <= 1 ? 'disabled' : 'enabled')}>-</div>
@@ -65,21 +85,54 @@ export default function Cart() {
                         <div onClick={() => incClick(ci)} className={'quantity-button quantity-button' + (ci.quantity >= ci.productVersion.stock ? 'disabled' : 'enabled')}>+</div>
                     </div>
                     <div className='cart-col-5' data-label="Total">
-                        {(ci.price * ci.quantity).toFixed(2)}
+                        {saved > 0 && <>
+                        <span className="cart-old-price">{full.toFixed(2)}</span>
+                        </>}
+                        <span className="cart-total">{ci.price.toFixed(2)}</span>
                     </div>
                     <div className='cart-col-6'>
-                        <span className="material-symbols-outlined">delete</span>
+                        <span 
+                            className="material-symbols-outlined"
+                            title="Remove from cart"
+                            onClick={() => delClick(ci)}>
+                                delete
+                        </span>
                     </div>
                 </div>;
             })}
         </div>
 
         <div className='cart-summary'>
-            <h2>Order summary</h2>
-            <p>Items: {activeCart.items.length}</p>
-            <p className='cart-summary-total'>Total: {activeCart.price.toFixed(2)} UAH</p>
+            <h2>Your order</h2>
+            <div className='summary-row'>
+                <span>Items</span>
+                <span>{totalQty}</span>
+            </div>
+            <div className='summary-row'>
+                <span>Full price</span>
+                <span>{fullPrice.toFixed(2)} UAH</span>
+            </div>
+            <div className='summary-row summary-discount'>
+                <span>Discount</span>
+                <span>{discount > 0 ? "-" : ""}{discount.toFixed(2)} UAH</span>
+            </div>
+            <div className='summary-row'>
+                <span>Subtotal</span>
+                <span>{activeCart.price.toFixed(2)} UAH</span>
+            </div>
+            <div className='summary-row'>
+                <span>Delivery</span>
+                <span>{delivery === 0 ? "Free" : delivery.toFixed(2) + " UAH"}</span>
+            </div>
+
+            <div className='summary-row summary-total'>
+                <span>To pay</span>
+                <span>{toPay.toFixed(2)} UAH</span>
+            </div>
+            
+            <SiteButtons title="Checkout" buttonType={ButtonTypes.primary} />
         </div>
-    </div>}
+        </div>}
     </>
 }
 

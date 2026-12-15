@@ -40,6 +40,7 @@ const sections: ISection[] = [
         banner: " Overall Pick",
         imageUrl: "/desktops-1.webp",
         price: 34000,
+        stock: 12,
         versions: [],
       },
       {
@@ -50,6 +51,7 @@ const sections: ISection[] = [
         salesCnt: 100000,
         imageUrl: "/desktops-3.webp",
         price: 56000,
+        stock: 11,
         versions: [],
       },
       {
@@ -58,6 +60,7 @@ const sections: ISection[] = [
         description: "FHD IPS Display Intel 4-Core Processor N100 Office 365 WiFi 6 Bluetooth Keyboard & Mouse Windows 11 Home Video Editing",
         imageUrl: "/desktops-4.webp",
         price: 45000,
+        stock: 4,
         versions: [],
       },
     ]
@@ -85,6 +88,7 @@ const sections: ISection[] = [
         banner: " Overall Pick",
         imageUrl: "/hard-drive-1.webp",
         price: 25000,
+        stock: 12,
         versions: [],
       },
       {
@@ -96,6 +100,7 @@ const sections: ISection[] = [
         salesCnt: 5000,
         imageUrl: "/hard-drive-2.webp",
         price: 12000,
+        stock: 12,
         versions: [],
       },
       {
@@ -108,6 +113,7 @@ const sections: ISection[] = [
         banner: " Best Seller",
         imageUrl: "/hard-drive-3.webp",
         price: 8000,
+        stock: 12,
         versions: [],
       },
       {
@@ -118,6 +124,7 @@ const sections: ISection[] = [
         salesCnt: 9000,
         imageUrl: "/hard-drive-4.webp",
         price: 12000,
+        stock: 12,
         versions: [],
       }
     ]
