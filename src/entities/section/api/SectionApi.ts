@@ -39,6 +39,7 @@ const sections: ISection[] = [
         salesCnt: 400000,
         banner: " Overall Pick",
         imageUrl: "/desktops-1.webp",
+        price: 34000,
         versions: [],
       },
       {
@@ -48,6 +49,7 @@ const sections: ISection[] = [
         ratingCnt: 13,
         salesCnt: 100000,
         imageUrl: "/desktops-3.webp",
+        price: 56000,
         versions: [],
       },
       {
@@ -55,6 +57,7 @@ const sections: ISection[] = [
         title: "Lenovo IdeaCentre 24 8GB DDR5 512GB Home Office All-in-One Desktop Computer",
         description: "FHD IPS Display Intel 4-Core Processor N100 Office 365 WiFi 6 Bluetooth Keyboard & Mouse Windows 11 Home Video Editing",
         imageUrl: "/desktops-4.webp",
+        price: 45000,
         versions: [],
       },
     ]
@@ -81,6 +84,7 @@ const sections: ISection[] = [
         salesCnt: 10000,
         banner: " Overall Pick",
         imageUrl: "/hard-drive-1.webp",
+        price: 25000,
         versions: [],
       },
       {
@@ -91,6 +95,7 @@ const sections: ISection[] = [
         ratingCnt: 240,
         salesCnt: 5000,
         imageUrl: "/hard-drive-2.webp",
+        price: 12000,
         versions: [],
       },
       {
@@ -102,6 +107,7 @@ const sections: ISection[] = [
         salesCnt: 6000,
         banner: " Best Seller",
         imageUrl: "/hard-drive-3.webp",
+        price: 8000,
         versions: [],
       },
       {
@@ -111,6 +117,7 @@ const sections: ISection[] = [
         ratingCnt: 1100,
         salesCnt: 9000,
         imageUrl: "/hard-drive-4.webp",
+        price: 12000,
         versions: [],
       }
     ]

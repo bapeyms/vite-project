@@ -34,7 +34,6 @@
     width: 100px;
     height: 100px;
     object-fit: contain;
-    border-radius: 8px;
 }
 
 .cart-item-title {
@@ -56,11 +55,82 @@
 
 .cart-summary h2 {
     margin-top: 0;
+
 }
 
 .cart-summary-total {
     font-size: 1.2rem;
     font-weight: 700;
+}
+
+.cart-col-2 {
+    min-width: 0;
+}
+
+.cart-col-2 h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #131921;
+    overflow-wrap: anywhere;
+}
+
+.cart-col-2 p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #666;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cart-col-3, .cart-col-4, .cart-col-5, .cart-col-6 {
+    text-align: center;
+}
+.cart-col-4 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.quantity-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid purple;
+    border-radius: 50%;
+    background-color: white;
+    color: purple;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.quantity-button:hover {
+    background-color: purple;
+    color: white;
+}
+
+.quantity-button:active {
+    transform: scale(0.92);
+}
+
+.quantity-button:disabled {
+    border-color: #ccc;
+    color: #ccc;
+    background-color: white;
+    cursor: not-allowed;
 }
 
 @media (max-width: 800px) {
@@ -80,12 +150,29 @@
         grid-template-columns: 100px 1fr;
     }
 
-    .cart-item-row > [data-label]::before {
-        content: attr(data-label) ": ";
-        color: #888;
-    }
-
     .cart-col-1 {
         grid-row: span 4;
     }
+
+    .cart-col-3,
+    .cart-col-4,
+    .cart-col-5,
+    .cart-col-6 {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .cart-col-4 {
+        justify-content: flex-start;
+    }
+
+    .cart-item-row > [data-label]::before {
+        content: attr(data-label) ": ";
+        color: #888;
+        font-weight: 400;
+    }
+}
+
+.quantity-button-disabled {
+    cursor: not-allowed;
 }
