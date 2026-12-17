@@ -26,13 +26,23 @@ export default function App() {
   
   // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх
   useEffect(() => {
-    try {
-      setUser(UserService.loadLocal());
-    }
-    catch {
-      UserService.deleteLocal();
-    }
+    try { setUser(UserService.loadLocal()); }
+    catch { UserService.deleteLocal(); }
+
+    try { setCart(CartService.loadLocal() || CartService.emptyCart); }
+    catch { CartService.deleteLocal(); }
+
+    // повернення хуку - дія яка буде виконана при його завершенні
+    // для стартового хуку - це дія на завершення застосунку
+    return () => {
+      // alert("Exit and save " + JSON.stringify( cart ));
+      // CartSerice.saveLocal(cart);
+    };
   }, [])
+
+  useEffect(() => {
+    CartService.saveLocal(cart);
+  }, [cart]);
 
   return <AppContext.Provider value={{addToast, user, setUser, isBusy, setBusy, activeCart: cart, setActiveCart: setCart}}>
     <Router toastQueue={toastQueue} setToastQueue={setToastQueue}/>

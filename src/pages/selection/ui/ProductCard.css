@@ -149,3 +149,12 @@
     border-radius: 999px;
     font-weight: 600;
 }
+
+.product-image,
+.product-info h2 {
+    cursor: pointer;
+}
+
+.product-info h2:hover {
+    color: #8e248e;
+}

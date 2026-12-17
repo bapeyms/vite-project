@@ -1,3 +1,4 @@
+import Base64 from "../../../shared/base64/Base64";
 import type ICart from "../model/ICart";
 
 export default class CartService {
@@ -5,6 +6,29 @@ export default class CartService {
     static readonly DISCOUNT_QTY = 3;
     static readonly DISCOUNT_RATE = 0.1;
     static readonly DISCOUNT_EVERY = 3;
+
+    static #cartKey:string = "cart-241";
+    
+    static saveLocal(cart:ICart):void {
+        window.localStorage.setItem(
+            CartService.#cartKey,
+            Base64.encode( JSON.stringify(cart) )
+        );
+    }
+
+    static loadLocal():ICart|undefined {
+        let cart = window.localStorage.getItem(
+            CartService.#cartKey
+        );
+        if(cart == null) return undefined;
+        return JSON.parse( Base64.decode(cart) );
+    }
+    
+    static deleteLocal():void {
+        window.localStorage.removeItem(
+            CartService.#cartKey
+        );
+    }
 
     static calcPrices1(cart:ICart) {
         const items = cart.items.map(ci => {
@@ -32,7 +56,7 @@ export default class CartService {
 
         return { ...ci, price };
     });
-
+    
     return {
         ...cart,
         items,

@@ -4,10 +4,11 @@ import AppContext from '../../features/context/lib/AppContext'
 import type ICartItem from '../../entities/cart/model/ICartItem';
 import CartService from '../../entities/cart/lib/CartService';
 import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
+import { useNavigate } from 'react-router-dom';
 
 export default function Cart() {
     const {activeCart, setActiveCart} = useContext(AppContext);
-
+    const navigate = useNavigate();
     // предикат повертає або тру або фолс
     const decClick = (ci:ICartItem) => {
         if(ci.quantity <= 1)
@@ -39,19 +40,32 @@ export default function Cart() {
         }
     };
 
-    const DELIVERY_FREE_FROM = 1000;   // безкоштовна доставка від цієї суми
-const DELIVERY_PRICE = 70;         // вартість доставки, підставте свою
+    const DELIVERY_FREE_FROM = 1000;
+    const DELIVERY_PRICE = 70;
+    
+    const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
+    const discount = fullPrice - activeCart.price;
+    const delivery = activeCart.price >= DELIVERY_FREE_FROM || activeCart.items.length === 0 ? 0 : DELIVERY_PRICE;
+    const toPay = activeCart.price + delivery;
 
-const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
-const discount = fullPrice - activeCart.price;
-const delivery = activeCart.price >= DELIVERY_FREE_FROM || activeCart.items.length === 0 ? 0 : DELIVERY_PRICE;
-const toPay = activeCart.price + delivery;
+    const checkoutClick = () => {
+        alert("Ваше замовлення оформлене");
+        setActiveCart(CartService.emptyCart);
+    };
 
     return <>
     <h1>My Cart</h1>
     {activeCart.items.length === 0
-    ? <h2>Nothing in the cart</h2>
+    ? <div className='cart-empty'>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet.</p>
+        <SiteButtons
+            title="Go To Catalog"
+            buttonType={ButtonTypes.primary}
+            action={() => navigate("/")} />
+    </div>
     : <div className='cart-page-container'>
+        
         <div className='cart-content'>
             <div className='cart-content-title'>
                 <div className='cart-col-1'>Product</div>
@@ -130,7 +144,9 @@ const toPay = activeCart.price + delivery;
                 <span>{toPay.toFixed(2)} UAH</span>
             </div>
             
-            <SiteButtons title="Checkout" buttonType={ButtonTypes.primary} />
+            <SiteButtons title="Checkout" 
+            buttonType={ButtonTypes.primary}
+            action={checkoutClick} />
         </div>
         </div>}
     </>

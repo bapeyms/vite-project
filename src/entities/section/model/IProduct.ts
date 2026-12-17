@@ -11,5 +11,7 @@ export default interface IProduct{
   imageUrl: string,
   versions: IProductVersion[],
   price?: number,
-  stock?: number
+  stock?: number,
+  
+  slug?: string
 }

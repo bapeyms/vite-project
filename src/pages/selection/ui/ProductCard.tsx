@@ -68,12 +68,14 @@ export function ProductCard({ product }: { product: IProduct }) {
 
     const salesText = product.salesCnt !== undefined ? formatSales(product.salesCnt) : "";
 
+    const openProduct = () => navigate("/product/" + product.id);
+
     return (
         <div className="product-card">
             <div className="product-banner-slot">
                 {product.banner && <span className="product-banner">{product.banner}</span>}
             </div>
-            <div className="product-image">
+            <div className="product-image" onClick={openProduct}>
                 <img src={`/mocks${product.imageUrl}`} alt={product.title} />
             </div>
             
@@ -104,7 +106,7 @@ export function ProductCard({ product }: { product: IProduct }) {
                 }
 
             <div className="product-info">
-                <h2>{product.title}{shown?.titleAddon}</h2>
+                <h2 onClick={openProduct}>{product.title}{shown?.titleAddon}</h2>
                 <p>{product.description}</p>
             </div>
             <div className="product-meta">
