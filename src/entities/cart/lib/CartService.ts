@@ -11,8 +11,15 @@ export default class CartService {
         this.setCart = setCart;
     }
 
+    static readonly FREE_DELIVERY_FROM = 35;
     static readonly DISCOUNT_RATE = 0.1;
     static readonly DISCOUNT_EVERY = 3;
+    private static readonly DELIVERY_TIERS = [
+        { fromQty: 1,  price: 4.99 },
+        { fromQty: 3,  price: 7.99 },
+        { fromQty: 6,  price: 11.99 },
+        { fromQty: 10, price: 15.99 },
+    ];
 
     static #cartKey:string = "cart-241";
     
@@ -52,14 +59,25 @@ export default class CartService {
             + discounted * unit * (1 - CartService.DISCOUNT_RATE);
 
         return { ...ci, price };
-    });
+        });
     
-    return {
-        ...cart,
-        items,
-        price: items.reduce((sum, ci) => sum + ci.price, 0)
-    };
-}
+        return {
+            ...cart,
+            items,
+            price: items.reduce((sum, ci) => sum + ci.price, 0)
+        };
+    }
+
+    static deliveryFee(qty: number): number {
+        if (qty <= 0)
+            return 0;
+        let fee = 0;
+        for (const tier of CartService.DELIVERY_TIERS) {
+            if (qty >= tier.fromQty)
+                fee = tier.price;
+        }
+        return fee;
+    }
     
     static get emptyCart():ICart {
         return {

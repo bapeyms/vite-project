@@ -4,21 +4,25 @@ import AppContext from '../../features/context/lib/AppContext'
 import type ICartItem from '../../entities/cart/model/ICartItem';
 import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
 import { useNavigate } from 'react-router-dom';
+import CartService from '../../entities/cart/lib/CartService';
 
 // предикат повертає або тру або фолс
 export default function Cart() {
     const navigate = useNavigate();
-    const DELIVERY_FREE_FROM = 1000;
-    const DELIVERY_PRICE = 70;
 
     const {activeCart, cartService} = useContext(AppContext);
     
-
     const totalQty = activeCart.items.reduce((sum, i) => sum + i.quantity, 0);
     const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
     const discount = fullPrice - activeCart.price;
-    const delivery = activeCart.price >= DELIVERY_FREE_FROM || activeCart.items.length === 0 ? 0 : DELIVERY_PRICE;
+
+    const deliveryFee = CartService.deliveryFee(totalQty);
+    const isFreeDelivery = activeCart.price >= CartService.FREE_DELIVERY_FROM;
+    const delivery = isFreeDelivery ? 0 : deliveryFee;
     const toPay = activeCart.price + delivery;
+
+    const leftToFree = Math.max(0, CartService.FREE_DELIVERY_FROM - activeCart.price);
+    const freeProgress = Math.min(100, (activeCart.price / CartService.FREE_DELIVERY_FROM) * 100);
     
     const decClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, -1);
     const incClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, 1);
@@ -49,9 +53,9 @@ export default function Cart() {
             <div className='cart-content-title'>
                 <div className='cart-col-1'>Product</div>
                 <div className='cart-col-2'>Details</div>
-                <div className='cart-col-3'>Price, UAH</div>
+                <div className='cart-col-3'>Price, USD</div>
                 <div className='cart-col-4'>Quantity</div>
-                <div className='cart-col-5'>Total, UAH</div>
+                <div className='cart-col-5'>Total, USD</div>
                 <div className='cart-col-6'></div>
             </div>
             
@@ -99,35 +103,49 @@ export default function Cart() {
 
         <div className='cart-summary'>
             <h2>Your order</h2>
+            
             <div className='summary-row'>
                 <span>Items</span>
                 <span>{totalQty}</span>
             </div>
             <div className='summary-row'>
                 <span>Full price</span>
-                <span>{fullPrice.toFixed(2)} UAH</span>
+                <span>{fullPrice.toFixed(2)} USD</span>
             </div>
             <div className='summary-row summary-discount'>
                 <span>Discount</span>
-                <span>{discount > 0 ? "-" : ""}{discount.toFixed(2)} UAH</span>
+                <span>{discount > 0 ? "-" : ""}{discount.toFixed(2)} USD</span>
             </div>
             <div className='summary-row'>
                 <span>Subtotal</span>
-                <span>{activeCart.price.toFixed(2)} UAH</span>
+                <span>{activeCart.price.toFixed(2)} USD</span>
             </div>
+
             <div className='summary-row'>
                 <span>Delivery</span>
-                <span>{delivery === 0 ? "Free" : delivery.toFixed(2) + " UAH"}</span>
+                {isFreeDelivery
+                    ? <span className='summary-delivery-free'>
+                        <span className='summary-old'>{deliveryFee.toFixed(2)} USD</span>
+                        Free
+                    </span>
+                    : <span>{deliveryFee.toFixed(2)} USD</span>}
             </div>
+            
+            {!isFreeDelivery && <div className='summary-free-hint'>
+                <span>Add {leftToFree.toFixed(2)} USD more for free delivery</span>
+                <div className='summary-progress'>
+                    <div className='summary-progress-bar' style={{ width: freeProgress + "%" }} />
+                </div>
+            </div>}
 
             <div className='summary-row summary-total'>
                 <span>To pay</span>
-                <span>{toPay.toFixed(2)} UAH</span>
+                <span>{toPay.toFixed(2)} USD</span>
             </div>
             
-            <SiteButtons title="Checkout" 
-            buttonType={ButtonTypes.primary}
-            action={checkoutClick} />
+            <SiteButtons title="Checkout"
+                buttonType={ButtonTypes.primary}
+                action={checkoutClick} />
         </div>
         </div>}
     </>

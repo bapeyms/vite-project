@@ -124,38 +124,85 @@
 
 .cart-summary {
     box-sizing: border-box;
-    width: 300px;
-    padding: 20px;
-    border: 1px solid #ddd;
+    width: 320px;
+    padding: 22px;
+    border: 1px solid #e5e5e5;
     border-radius: 16px;
+    background-color: white;
     box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+    position: sticky;
+    top: 16px;
 }
+
 .cart-summary h2 {
-    margin: 0 0 6px;
+    margin: 0 0 4px;
+    font-size: 1.3rem;
 }
+
 .summary-row {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 12px;
     color: #555;
 }
+
 .summary-discount span:last-child {
     color: #b3244f;
     font-weight: 600;
 }
-.summary-total {
-    margin-top: 6px;
-    padding-top: 12px;
-    border-top: 1px solid #e5e5e5;
-    color: #131921;
-    font-size: 1.2rem;
+
+.summary-delivery-free {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #1e7e34;
     font-weight: 700;
 }
-.cart-summary .site-button {
+
+.summary-old {
+    color: #999;
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+.summary-free-hint {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #f3eef3;
+    color: #6a176a;
+    font-size: 0.85rem;
+}
+
+.summary-progress {
+    height: 6px;
     margin-top: 8px;
+    border-radius: 999px;
+    background-color: #e0d3e0;
+    overflow: hidden;
+}
+
+.summary-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background-color: #8e248e;
+    transition: width 0.3s;
+}
+
+.summary-total {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e5e5;
+    color: #131921;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.cart-summary .site-button {
+    margin-top: 6px;
 }
 
 @media (max-width: 800px) {
@@ -225,5 +272,10 @@
         grid-row: 1;
         align-self: start;
         text-align: right;
+    }
+
+    .cart-summary {
+        width: 100%;
+        position: static;
     }
 }

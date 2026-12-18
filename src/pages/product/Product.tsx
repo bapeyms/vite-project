@@ -94,7 +94,7 @@ export default function Product() {
                                 {pv.titleAddon.replace(/^[,\s]+/, "")}
                             </div>
                             
-                            <div className='pv-card-price'>{pv.price.toFixed(2)} UAH</div>
+                            <div className='pv-card-price'>{pv.price.toFixed(2)} USD</div>
                             <SiteButtons
                                 title={inCart ? "To Cart" : "Buy"}
                                 buttonType={inCart ? ButtonTypes.secondary : ButtonTypes.primary}

@@ -3,7 +3,7 @@ import type IProductVersion from "../../model/IProductVersion";
 
 export default class ProductService {
     static formatPrice(value: number): string {
-        return value.toFixed(2) + " UAH";
+        return value.toFixed(2) + " USD";
     }
 
     static priceText(product: IProduct): string {
