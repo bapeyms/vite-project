@@ -269,6 +269,20 @@
     color: #b3244f;
 }
 
+.cart-item-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cart-item-link:hover {
+    color: #8e248e;
+    text-decoration: underline;
+}
+
+.cart-col-1 a {
+    display: block;
+}
+
 @media (max-width: 800px) {
     .cart-page-container {
         flex-direction: column;

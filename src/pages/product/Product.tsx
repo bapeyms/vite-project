@@ -8,6 +8,7 @@ import AppContext from '../../features/context/lib/AppContext';
 import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
 import { Stars } from '../selection/ui/Stars';
 import { formatCount } from '../../shared/lib/formatCount';
+import ProductService from '../../entities/section/product_card/lib/ProductCardService';
 
 export default function Product() {
     const navigate = useNavigate();
@@ -16,6 +17,9 @@ export default function Product() {
     const [product, setProduct] = useState<IProduct | undefined>();
     const {isBusy, setBusy, activeCart, cartService, addToast} = useContext(AppContext);
     const [selectedId, setSelectedId] = useState<string | undefined>();
+
+    const versions = product?.versions ?? [];
+    const hasManyVersions = versions.length > 1;
 
     useEffect(() => {
         if (!slug)
@@ -50,6 +54,12 @@ export default function Product() {
 
     const current = product?.versions.find(v => v.id === selectedId);
 
+    const singleVersion = !product || hasManyVersions
+    ? undefined
+    : versions[0] ?? ProductService.defaultVersion(product);
+    const singleInCart = !!singleVersion
+    && activeCart.items.some(i => i.productVersion.id === singleVersion.id);
+
     return <>
     {isBusy ? <b>Loading...</b>
     : !product ? <i>Product not found</i>
@@ -74,6 +84,8 @@ export default function Product() {
             
             <p className='product-page-description'>{product.description}</p>
             
+            {hasManyVersions
+            ? <>
             <h2 className='pv-title'>Choose option</h2>
             <div className='pv-container'>
                 {product.versions.map(pv => {
@@ -99,10 +111,26 @@ export default function Product() {
                                 title={inCart ? "To Cart" : "Buy"}
                                 buttonType={inCart ? ButtonTypes.secondary : ButtonTypes.primary}
                                 action={() => onBuyClick(pv)} />
-                    </div>;
-                 })}
+                        </div>;
+                    })}
+                </div>
+                </>
+                : singleVersion 
+                ? <div className='product-buy-box'>
+                    <div className='product-buy-price'>{singleVersion.price.toFixed(2)} USD</div>
+                    <div className={'product-buy-stock' + (singleVersion.stock > 0 ? '' : ' out-of-stock')}>
+                        {singleVersion.stock > 0 ? "In stock" : "Out of stock"}
+                    </div>
+                    
+                    <SiteButtons
+                        title={singleInCart ? "To Cart" : "Buy"}
+                        buttonType={singleVersion.stock <= 0
+                            ? ButtonTypes.disabled
+                            : singleInCart ? ButtonTypes.secondary : ButtonTypes.primary}
+                        action={singleVersion.stock > 0 ? () => onBuyClick(singleVersion) : undefined} />
+                </div>
+                : <p className='product-unavailable'>This product is not available</p>}
             </div>
-        </div>
     </div>}
     </>;
 }

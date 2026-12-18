@@ -92,17 +92,26 @@ export default function Cart() {
             {activeCart.items.map(ci => {
                 const v = ci.productVersion;
                 const image = v.imageUrl ?? v.product?.imageUrl;
+                const productLink = v.product ? `/product/${v.product.id}` : undefined;
                 const full = v.price * ci.quantity;
                 const saved = Math.round((full - ci.price) * 100) / 100;
                 
                 return <div key={ci.id} className='cart-item-row'>
                     <div className='cart-col-1'>
-                        {image && <img src={`/mocks${image}`} alt={v.product?.title} />}
+                        {image && (productLink
+                        ? <Link to={productLink}><img src={`/mocks${image}`} alt={v.product?.title} /></Link>
+                        : <img src={`/mocks${image}`} alt={v.product?.title} />)}
                     </div>
+                    
                     <div className='cart-col-2'>
-                        <h3>{v.product?.title}{v.titleAddon}</h3>
+                        <h3>
+                            {productLink
+                            ? <Link className='cart-item-link' to={productLink}>{v.product?.title}{v.titleAddon}</Link>
+                            : <>{v.product?.title}{v.titleAddon}</>}
+                        </h3>
                         <p>{v.product?.description}</p>
-                    </div>
+                     </div>
+
                     <div className='cart-col-3' data-label="Price">
                         {v.price.toFixed(2)}
                     </div>

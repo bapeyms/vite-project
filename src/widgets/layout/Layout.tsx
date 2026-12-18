@@ -83,16 +83,23 @@ export default function Layout(
                 page_info</span></Link>
             <Link className="header-nav-link" to="/contact" title="Contact">
             <span className="material-symbols-outlined">import_contacts</span></Link>
-            <Link className="header-nav-link" to="/cart" 
-            title={cartQty === 0
-                ? "Your cart is empty"
-                : "Cart contains " + cartQty + " item(s), " + activeCart.price.toFixed(2) + " USD"}>
-                    <span className="cart-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="white">
-                        <path d="M5.59,21.41Q5,20.83 5,20t0.59-1.41T7,18q0.83 0 1.41,0.59Q9,19.18 9,20T8.41,21.41Q7.83,22 7,22T5.59,21.41Zm10,0Q15,20.83 15,20t0.59-1.41T17,18t1.41,0.59Q19,19.18 19,20t-0.59,1.41T17,22t-1.41-0.59ZM1,4V2H4.28l4.25,9h7l3.9-7H21.7l-4.4,7.95q-0.27,0.5-0.74,0.78T15.55,13H8.1L7,15H19v2H7q-1.13,0-1.71-0.98T5.25,14.05L6.6,11.6L3,4H1Z"/>
-                        </svg>
-                        {cartQty > 0 && <span className="cart-badge">{cartQty > 99 ? "99+" : cartQty}</span>}
-                    </span>
+            <Link className="header-nav-link" to="/cart"
+                title={cartQty === 0
+                    ? "Your cart is empty"
+                    : "Cart contains " + cartQty + " item(s), " + activeCart.price.toFixed(2) + " USD"}>
+                        <span className="cart-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="white">
+                            <path d="M5.59,21.41Q5,20.83 5,20t0.59-1.41T7,18q0.83 0 1.41,0.59Q9,19.18 9,20T8.41,21.41Q7.83,22 7,22T5.59,21.41Zm10,0Q15,20.83 15,20t0.59-1.41T17,18t1.41,0.59Q19,19.18 19,20t-0.59,1.41T17,22t-1.41-0.59ZM1,4V2H4.28l4.25,9h7l3.9-7H21.7l-4.4,7.95q-0.27,0.5-0.74,0.78T15.55,13H8.1L7,15H19v2H7q-1.13,0-1.71-0.98T5.25,14.05L6.6,11.6L3,4H1Z"/>
+                            {cartQty > 0 &&
+                            <text x="12.2" y="7.2"
+                                textAnchor="middle"
+                                fontSize={cartQty > 99 ? 5.4 : cartQty > 9 ? 7.4 : 9}
+                                fontWeight="800"
+                                fontFamily="Arial, sans-serif">
+                                    {cartQty > 99 ? "99+" : cartQty}
+                                </text>}
+                            </svg>
+                        </span>
             </Link>
             {user
             ? <Link className="header-nav-link" to="/profile" title={user.name}>
