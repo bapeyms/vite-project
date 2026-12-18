@@ -25,7 +25,7 @@ export default function Router(
         <Route path="contact" element={<Contact />} />
         <Route path="product/:slug" element={<Product />} />
         <Route path="profile" element={<Profile />} />
-        <Route path="section/:slug" element={<Section/>} />
+        <Route path="section/:slug/:page?" element={<Section/>} />
         <Route path="*" element={<NotFound />} />
         </Route>
         </Routes>

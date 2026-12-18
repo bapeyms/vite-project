@@ -149,6 +149,11 @@
     margin-top: auto;
 }
 
+.pv-card-selected {
+    border-color: #8e248e;
+    box-shadow: 0 0 0 2px rgb(142 36 142 / 25%);
+}
+
 @media (max-width: 800px) {
     .product-page-container {
         grid-template-columns: 1fr;

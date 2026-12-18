@@ -11,40 +11,28 @@ import CartService from "../../entities/cart/lib/CartService";
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>(() => UserService.restoreLocal());
   const [isBusy, setBusy] = useState<boolean>(false);
-  const [cart, setCart] = useState<ICart>(CartService.emptyCart);
+  const [activeCart, setActiveCart] = useState<ICart>(
+    () => CartService.loadLocal() ?? CartService.emptyCart
+  );
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
+  const cartService = new CartService(activeCart, setActiveCart);
+
   const addToast = (toast: IToast): void => {
     const item: IToast = { ...toast, id: toast.id ?? crypto.randomUUID() };
 
     setToastQueue(prev => {
-        if (!item.isUrgent)
-            return [...prev, item];
-        const lastUrgent = prev.map(t => t.isUrgent).lastIndexOf(true);
-        return [...prev.slice(0, lastUrgent + 1), item, ...prev.slice(lastUrgent + 1)];
+      if (!item.isUrgent)
+        return [...prev, item];
+      const lastUrgent = prev.map(t => t.isUrgent).lastIndexOf(true);
+      return [...prev.slice(0, lastUrgent + 1), item, ...prev.slice(lastUrgent + 1)];
     });
-};
-  
-  // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх
-  useEffect(() => {
-    try { setUser(UserService.loadLocal()); }
-    catch { UserService.deleteLocal(); }
-
-    try { setCart(CartService.loadLocal() || CartService.emptyCart); }
-    catch { CartService.deleteLocal(); }
-
-    // повернення хуку - дія яка буде виконана при його завершенні
-    // для стартового хуку - це дія на завершення застосунку
-    return () => {
-      // alert("Exit and save " + JSON.stringify( cart ));
-      // CartSerice.saveLocal(cart);
-    };
-  }, [])
+  };
 
   useEffect(() => {
-    CartService.saveLocal(cart);
-  }, [cart]);
+    CartService.saveLocal(activeCart);
+  }, [activeCart]);
 
-  return <AppContext.Provider value={{addToast, user, setUser, isBusy, setBusy, activeCart: cart, setActiveCart: setCart}}>
+  return <AppContext.Provider value={{cartService, addToast, user, setUser, isBusy, setBusy, activeCart, setActiveCart}}>
     <Router toastQueue={toastQueue} setToastQueue={setToastQueue}/>
   </AppContext.Provider>;
 }

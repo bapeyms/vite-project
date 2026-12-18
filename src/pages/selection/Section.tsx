@@ -14,7 +14,7 @@ import CategoryApi from "../../entities/category/api/CategoryApi";
 export default function Selection() {
     // константа протягом одного рендеру, тобто від початку до кінця коду
     // після перезапуску компонента вона буде створена заново
-    const {slug} = useParams();
+    const {slug, page} = useParams();
     const [section, setSection] = useState<ISection>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [categories, setCategories] = useState<ICategory[]>([]);
@@ -46,7 +46,7 @@ export default function Selection() {
         if (slug) {
             setIsLoading(true);
             SectionApi
-            .getBySlug(slug)
+            .getBySlug(slug, Number(page || 1))
             .then(setSection)
             .catch(_ => {
                 setSection(undefined);
@@ -57,7 +57,7 @@ export default function Selection() {
             setSection(undefined);
             setIsLoading(false);
         }
-    }, [slug]);
+    }, [slug, page]);
 
     useEffect(() => {
         updateArrows();
@@ -123,6 +123,29 @@ export default function Selection() {
                     <ProductCard key={product.id} product={product} />
                     ))}
             </div>
+            
+            {section.pagination && section.pagination.totalPages > 1 && (
+                <nav className="products-paginator" aria-label="Pagination">
+                    {section.pagination.page > 1
+                    ? <Link className="paginator-link paginator-arrow"
+                    to={`/section/${slug}/${section.pagination.page - 1}`}
+                    aria-label="Previous page">‹</Link>
+                    : <span className="paginator-link paginator-arrow paginator-disabled">‹</span>}
+                    
+                    {Array.from({ length: section.pagination.totalPages }, (_, i) => i + 1).map(n =>
+                    <Link key={n}
+                    className={"paginator-link" + (n === section.pagination!.page ? " paginator-active" : "")}
+                    aria-current={n === section.pagination!.page ? "page" : undefined}
+                    to={`/section/${slug}/${n}`}>{n}</Link>
+                )}
+                
+                {section.pagination.page < section.pagination.totalPages
+                ? <Link className="paginator-link paginator-arrow"
+                to={`/section/${slug}/${section.pagination.page + 1}`}
+                aria-label="Next page">›</Link>
+                : <span className="paginator-link paginator-arrow paginator-disabled">›</span>}
+            </nav>
+        )}
         </section>
     </div>}
     </>;

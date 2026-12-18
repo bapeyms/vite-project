@@ -1,7 +1,15 @@
 import Base64 from "../../../shared/base64/Base64";
 import type ICart from "../model/ICart";
+import type ICartItem from "../model/ICartItem";
 
-export default class CartService {
+export default class CartService { 
+    private cart: ICart;
+    private setCart: React.Dispatch<React.SetStateAction<ICart>>;
+
+    constructor(cart: ICart, setCart: React.Dispatch<React.SetStateAction<ICart>>) {
+        this.cart = cart;
+        this.setCart = setCart;
+    }
 
     static readonly DISCOUNT_QTY = 3;
     static readonly DISCOUNT_RATE = 0.1;
@@ -47,7 +55,7 @@ export default class CartService {
     }
 
     static calcPrices2(cart: ICart): ICart {
-    const items = cart.items.map(ci => {
+        const items = cart.items.map(ci => {
         const unit = ci.productVersion.price;
         const discounted = Math.floor(ci.quantity / CartService.DISCOUNT_EVERY);
 
@@ -62,7 +70,7 @@ export default class CartService {
         items,
         price: items.reduce((sum, ci) => sum + ci.price, 0)
     };
-}
+    }
     
     static get emptyCart():ICart {
         return {
@@ -73,5 +81,31 @@ export default class CartService {
             items: [],
             price: 0
         }
+    }
+
+    addItem(item: ICartItem): void {
+        this.update(items => [...items, item]);
+    }
+
+    changeQuantity(itemId: string, delta: number): void {
+        this.update(items => items.map(i => {
+            if (i.id !== itemId) return i;
+            const quantity = i.quantity + delta;
+            const valid = quantity >= 1 && quantity <= i.productVersion.stock;
+            return valid ? { ...i, quantity } : i;
+        }));
+    }
+
+    removeItem(itemId: string): void {
+        this.update(items => items.filter(i => i.id !== itemId));
+    }
+
+    clear(): void {
+        CartService.deleteLocal();
+        this.setCart(CartService.emptyCart);
+    }
+
+    private update(change: (items: ICartItem[]) => ICartItem[]): void {
+        this.setCart(prev => CartService.calcPrices2({ ...prev, items: change(prev.items) }));
     }
 }

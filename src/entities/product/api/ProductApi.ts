@@ -1,4 +1,3 @@
-
 import sections from "../../section/api/ApiMock";
 import type IProduct from "../../section/model/IProduct";
 

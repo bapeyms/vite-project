@@ -2,55 +2,34 @@ import { useContext } from 'react'
 import './ui/Cart.css'
 import AppContext from '../../features/context/lib/AppContext'
 import type ICartItem from '../../entities/cart/model/ICartItem';
-import CartService from '../../entities/cart/lib/CartService';
 import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
 import { useNavigate } from 'react-router-dom';
 
+// предикат повертає або тру або фолс
 export default function Cart() {
-    const {activeCart, setActiveCart} = useContext(AppContext);
     const navigate = useNavigate();
-    // предикат повертає або тру або фолс
-    const decClick = (ci:ICartItem) => {
-        if(ci.quantity <= 1)
-            return;
-        const items = activeCart.items.map(item => 
-            item.id === ci.id
-            ? {...item, quantity: item.quantity - 1}
-            : item
-        );
-        setActiveCart(CartService.calcPrices2({...activeCart, items}));
-
-    };
-    const incClick = (ci:ICartItem) => {
-        if(ci.quantity >= ci.productVersion.stock)
-            return;
-        const items = activeCart.items.map(item => 
-            item.id === ci.id
-            ? {...item, quantity: item.quantity + 1}
-            : item
-        );
-        setActiveCart(CartService.calcPrices2({...activeCart, items}));
-    };
-    const totalQty = activeCart.items.reduce((sum, i) => sum + i.quantity, 0);
-    
-    const delClick = (ci: ICartItem) => {
-        if (confirm("Are you sure that you want to delete this item?")) {
-            const items = activeCart.items.filter(item => item.id !== ci.id);
-            setActiveCart(CartService.calcPrices2({ ...activeCart, items }));
-        }
-    };
-
     const DELIVERY_FREE_FROM = 1000;
     const DELIVERY_PRICE = 70;
+
+    const {activeCart, cartService} = useContext(AppContext);
     
+
+    const totalQty = activeCart.items.reduce((sum, i) => sum + i.quantity, 0);
     const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
     const discount = fullPrice - activeCart.price;
     const delivery = activeCart.price >= DELIVERY_FREE_FROM || activeCart.items.length === 0 ? 0 : DELIVERY_PRICE;
     const toPay = activeCart.price + delivery;
-
+    
+    const decClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, -1);
+    const incClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, 1);
+    const delClick = (ci: ICartItem) => {
+        if (confirm("Are you sure that you want to delete this item?")) {
+            cartService.removeItem(ci.id);
+        }
+    };
     const checkoutClick = () => {
-        alert("Ваше замовлення оформлене");
-        setActiveCart(CartService.emptyCart);
+        alert("Your order is checkouted");
+        cartService.clear();
     };
 
     return <>
@@ -94,9 +73,11 @@ export default function Cart() {
                         {v.price.toFixed(2)}
                     </div>
                     <div className='cart-col-4' data-label="Quantity">
-                        <div onClick={() => decClick(ci)} className={'quantity-button quantity-button' + (ci.quantity <= 1 ? 'disabled' : 'enabled')}>-</div>
+                        <div onClick={() => decClick(ci)} 
+                        className={'quantity-button ' + (ci.quantity <= 1 ? 'disabled' : 'enabled')}>-</div>
                         <div className='quantity'>{ci.quantity}</div>
-                        <div onClick={() => incClick(ci)} className={'quantity-button quantity-button' + (ci.quantity >= ci.productVersion.stock ? 'disabled' : 'enabled')}>+</div>
+                        <div onClick={() => incClick(ci)} 
+                        className={'quantity-button ' + (ci.quantity >= ci.productVersion.stock ? 'disabled' : 'enabled')}>+</div>
                     </div>
                     <div className='cart-col-5' data-label="Total">
                         {saved > 0 && <>
