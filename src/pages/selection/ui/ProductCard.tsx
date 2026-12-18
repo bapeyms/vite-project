@@ -8,67 +8,55 @@ import './ProductCard.css'
 import { ButtonTypes, SiteButtons } from "../../../features/site_buttons/ui/SiteButtons";
 import AppContext from "../../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
-import type IProductVersion from "../../../entities/section/model/IProductVersion";
+import ProductService from "../../../entities/section/product_card/lib/ProductCardService";
 
 const MAX_COLORS = 6;
 
 export function ProductCard({ product }: { product: IProduct }) {
-    const {addToast, activeCart, setActiveCart} = useContext(AppContext);
+    const {addToast, activeCart, cartService} = useContext(AppContext);
     const navigate = useNavigate();
 
     const versions = product.versions ?? [];
-    const defaultVersion: IProductVersion | undefined = product.price !== undefined
-    ? {
-        id: product.id + "-default",
-        titleAddon: "",
-        price: product.price,
-        stock: product.stock ?? 1,
-        imageUrl: product.imageUrl
-    }
-    : undefined;
-    
-    const [selectedId, setSelectedId] = useState(versions[0]?.id);
-    const selectedVersion = versions.length === 0
-    ? defaultVersion
-    : versions.find(v => v.id === selectedId);
+    const visible = versions.slice(0, MAX_COLORS);
+    const hiddenCnt = versions.length - visible.length;
+    const hasColors = versions.some(v => v.color);
+    const salesText = product.salesCnt !== undefined ? formatSales(product.salesCnt) : "";
 
+    const [selectedId, setSelectedId] = useState(versions[0]?.id);
+    const [isPicked, setIsPicked] = useState(false);
     const [hoveredId, setHoveredId] = useState<string | null>(null);
-    
+
+    const shown = versions.find(v => v.id === (hoveredId ?? selectedId));
+    const selectedVersion = versions.length === 0
+        ? ProductService.defaultVersion(product)
+        : versions.find(v => v.id === selectedId);
+
    const isInCart = !!selectedVersion
     && activeCart.items.some(i => i.productVersion.id === selectedVersion.id);
     
+    const pricedVersion = (hoveredId || isPicked) ? shown : undefined;
+    const displayPrice = pricedVersion 
+    ? ProductService.formatPrice(pricedVersion.price) 
+    : ProductService.priceText(product);
+
     const toCartClick = () => {
         if (isInCart) {
             navigate("/cart");
             return;
         }
-        if (!selectedVersion) {
+        if (!selectedVersion)
             return;
-        }
-        const items = [
-            ...activeCart.items,
-            { 
-                id: Math.random().toString(),
-                productVersion: { ...selectedVersion, product },
-                quantity: 1, 
-                price: selectedVersion.price 
-            }
-        ];
-        const price = items.reduce((sum, ci) => sum + ci.price * ci.quantity, 0);
-        setActiveCart({ ...activeCart, items, price });
+        cartService.addItem({
+            id: crypto.randomUUID(),
+            productVersion: { ...selectedVersion, product },
+            quantity: 1,
+            price: selectedVersion.price
+        });
         addToast({ title: "Cart", message: product.title + (selectedVersion.titleAddon ?? "") + " added to cart", type: "info" });
     };
 
-    const shown = versions.find(v => v.id === (hoveredId ?? selectedId));
-
-    const visible = versions.slice(0, MAX_COLORS);
-    const hiddenCnt = versions.length - visible.length;
-
-    const hasColors = versions.some(v => v.color);
-
-    const salesText = product.salesCnt !== undefined ? formatSales(product.salesCnt) : "";
-
-    const openProduct = () => navigate("/product/" + product.id);
+    const openProduct = () => 
+        navigate("/product/" + product.id);
 
     return (
         <div className="product-card">
@@ -93,7 +81,7 @@ export function ProductCard({ product }: { product: IProduct }) {
                         onMouseEnter={() => setHoveredId(v.id)}
                         onFocus={() => setHoveredId(v.id)}
                         onBlur={() => setHoveredId(null)}
-                        onClick={() => setSelectedId(v.id)}
+                        onClick={() => {setSelectedId(v.id);  setIsPicked(true);}}
                         />
                         ))}
                     {hiddenCnt > 0 && <span className="colors-more">+{hiddenCnt}</span>}
@@ -106,9 +94,11 @@ export function ProductCard({ product }: { product: IProduct }) {
                 }
 
             <div className="product-info">
-                <h2 onClick={openProduct}>{product.title}{shown?.titleAddon}</h2>
+                <h2>{product.title}{shown?.titleAddon}</h2>
                 <p>{product.description}</p>
+                {displayPrice && <div className="product-price">{displayPrice}</div>}
             </div>
+            
             <div className="product-meta">
                 {product.rating !== undefined && (
                     <div className="product-rating">

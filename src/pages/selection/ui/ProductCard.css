@@ -108,7 +108,10 @@
 }
 
 .product-meta {
-    padding: 10px 14px 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 6px;
+    padding-bottom: 6px;
     margin-top: auto;
 }
 
@@ -140,7 +143,9 @@
 
 .product-actions {
     margin-top: auto;
-    padding: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
 }
 
 .product-actions .site-button {
@@ -157,4 +162,10 @@
 
 .product-info h2:hover {
     color: #8e248e;
+}
+.product-price {
+    margin: 6px 0 2px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #131921;
 }
