@@ -1,16 +1,20 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import './ui/Cart.css'
 import AppContext from '../../features/context/lib/AppContext'
 import type ICartItem from '../../entities/cart/model/ICartItem';
 import { ButtonTypes, SiteButtons } from '../../features/site_buttons/ui/SiteButtons';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import CartService from '../../entities/cart/lib/CartService';
+import CustomerValidator from '../../entities/order/lib/CustomerValidator';
 
 // предикат повертає або тру або фолс
 export default function Cart() {
     const navigate = useNavigate();
 
-    const {activeCart, cartService} = useContext(AppContext);
+    const {activeCart, cartService, user} = useContext(AppContext);
+
+    const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
+    const [touched, setTouched] = useState({ name: false, phone: false, address: false });
     
     const totalQty = activeCart.items.reduce((sum, i) => sum + i.quantity, 0);
     const fullPrice = activeCart.items.reduce((sum, i) => sum + i.productVersion.price * i.quantity, 0);
@@ -24,6 +28,28 @@ export default function Cart() {
     const leftToFree = Math.max(0, CartService.FREE_DELIVERY_FROM - activeCart.price);
     const freeProgress = Math.min(100, (activeCart.price / CartService.FREE_DELIVERY_FROM) * 100);
     
+    const errors = {
+        name: CustomerValidator.name(customer.name),
+        phone: CustomerValidator.phone(customer.phone),
+        address: CustomerValidator.address(customer.address),
+    };
+
+    const needsCustomerData = !user;
+    const isCustomerValid = !errors.name && !errors.phone && !errors.address;
+    const canCheckout = !needsCustomerData || isCustomerValid;
+
+    const setField = (field: keyof typeof customer, value: string) =>
+        setCustomer(prev => ({ 
+            ...prev, 
+            [field]: value 
+        }));
+            
+    const touch = (field: keyof typeof touched) =>
+        setTouched(prev => ({
+            ...prev, 
+            [field]: true 
+        }));
+
     const decClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, -1);
     const incClick = (ci: ICartItem) => cartService.changeQuantity(ci.id, 1);
     const delClick = (ci: ICartItem) => {
@@ -32,8 +58,12 @@ export default function Cart() {
         }
     };
     const checkoutClick = () => {
+        if (!canCheckout)
+            return;
         alert("Your order is checkouted");
         cartService.clear();
+        setCustomer({ name: "", phone: "", address: "" });
+        setTouched({ name: false, phone: false, address: false });
     };
 
     return <>
@@ -143,37 +173,47 @@ export default function Cart() {
                 <span>{toPay.toFixed(2)} USD</span>
             </div>
             
+            {needsCustomerData && <div className='customer-form'>
+                <div className='customer-form-head'>
+                    <h3>Customer details</h3>
+                    <Link to="/auth" className='customer-signin'>Sign in</Link>
+                </div>
+                
+                <label className='customer-field'>
+                    <span>Full name</span>
+                    <input type="text" placeholder="Jeff Bezos"
+                    className={touched.name && errors.name ? "invalid" : ""}
+                    value={customer.name}
+                    onChange={e => setField("name", e.target.value)}
+                    onBlur={() => touch("name")} />
+                    {touched.name && errors.name && <small className='customer-error'>{errors.name}</small>}
+                </label>
+
+                <label className='customer-field'>
+                    <span>Phone</span>
+                    <input type="tel" placeholder="+380 99 123 45 67"
+                        className={touched.phone && errors.phone ? "invalid" : ""}
+                        value={customer.phone}
+                        onChange={e => setField("phone", e.target.value)}
+                        onBlur={() => touch("phone")} />
+                    {touched.phone && errors.phone && <small className='customer-error'>{errors.phone}</small>}
+                </label>
+
+                <label className='customer-field'>
+                    <span>Delivery address</span>
+                    <input type="text" placeholder="Odesa, Sadova St, 3"
+                        className={touched.address && errors.address ? "invalid" : ""}
+                        value={customer.address}
+                        onChange={e => setField("address", e.target.value)}
+                        onBlur={() => touch("address")} />
+                    {touched.address && errors.address && <small className='customer-error'>{errors.address}</small>}
+                </label>
+            </div>}
+            
             <SiteButtons title="Checkout"
-                buttonType={ButtonTypes.primary}
-                action={checkoutClick} />
-        </div>
+                buttonType={canCheckout ? ButtonTypes.primary : ButtonTypes.disabled}
+                action={canCheckout ? checkoutClick : undefined} />
+                </div>
         </div>}
     </>
 }
-
-/*
-Кошик споживача взаємодія користувача та товарів
-Традиційно є два режими роботи з кошиком:
-- авторизований з вазємодією з АПІ
-- неавторизований зі збереженням локально
-
-User <>--> Cart <>--> CartItem ---> ProductVersion
-зв'язки:
-- одне до одного
-- один до багатьох
-
-асоціація - немає жорсткої залежності
-композиція - 
-
-Cart {              | CartItem {
-                    |   id
-    id              |   CardId
-    userId          |   ProductVersionId
-    openedAt        |   quantity
-    clodedAt        |   price
-    closeStatus       }
-    price
-
-}                       
-
-*/

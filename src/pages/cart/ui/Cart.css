@@ -205,6 +205,70 @@
     margin-top: 6px;
 }
 
+.customer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    background-color: #faf7fa;
+}
+
+.customer-form-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.customer-form-head h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.customer-signin {
+    color: #8e248e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.customer-signin:hover {
+    text-decoration: underline;
+}
+
+.customer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.customer-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: white;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.customer-field input:focus {
+    outline: none;
+    border-color: #8e248e;
+    box-shadow: 0 0 0 3px rgb(142 36 142 / 25%);
+}
+
+.customer-field input.invalid {
+    border-color: #b3244f;
+}
+
+.customer-error {
+    color: #b3244f;
+}
+
 @media (max-width: 800px) {
     .cart-page-container {
         flex-direction: column;
